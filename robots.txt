@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vonahere.github.io/anchorsc/sitemap.xml
+Sitemap: https://anchoryourproperty.com/sitemap.xml
