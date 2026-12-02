@@ -20,13 +20,11 @@ Every photo is stored on your own site in `images/`, so nothing loads from other
 4. After 1–2 minutes the site is live at `https://YOURUSERNAME.github.io/anchor-sealcoating/`.
 
 ## 2. Your site address
-The site lives at **https://vonahere.github.io/anchorsc/**, and all the SEO tags point there.
-
-**If you later connect anchoryourproperty.com:** set it up under **Settings → Pages → Custom domain**. Then replace every `https://vonahere.github.io/anchorsc/` with `https://anchoryourproperty.com/` in `index.html` and `sitemap.xml`, and change `/anchorsc/` to `/` in `404.html`. If those tags point at a domain that doesn't load, Google may skip the site.
+The site lives at **https://anchoryourproperty.com/**. The `CNAME` file tells GitHub Pages to use that domain, so don't delete it. In **Settings → Pages**, keep **Enforce HTTPS** ticked.
 
 ## 3. Get found on Google (the biggest wins)
 1. **Google Business Profile** (business.google.com): create a free listing as a service-area business in Attleboro and add the same towns. For local searches like "sealcoating near me" this matters more than anything on the website.
-2. **Google Search Console** (search.google.com/search-console): choose **URL prefix**, enter `https://vonahere.github.io/anchorsc/`, verify it with the HTML tag option (send me the tag and I'll add it), then submit `https://vonahere.github.io/anchorsc/sitemap.xml`.
+2. **Google Search Console** (search.google.com/search-console): choose **Domain**, enter `anchoryourproperty.com` and add the TXT record it gives you at your domain registrar. You can also choose **URL prefix**, enter `https://anchoryourproperty.com/` and use the HTML tag option: send me the tag and I'll add it. Then submit `https://anchoryourproperty.com/sitemap.xml`.
 3. Ask happy customers for Google reviews.
 4. Add real job photos. Name them like `driveway-sealcoating-north-attleborough.jpg` and give each one alt text.
 5. Use the exact same name, phone number and town on Facebook, Yelp, Nextdoor and similar sites.
