@@ -129,7 +129,7 @@ def head(title, desc, url, extra_schema):
   <nav class="wrap nav" aria-label="Main">
     <a href="/" class="brand" aria-label="Anchor Sealcoating home">
       {LOGO_SVG}
-      <span class="brand-name">Anchor<small>Sealcoating</small></span>
+      <span class="brand-name">Anchor<small>Sealcoating</small><em class="brand-town">Attleboro, MA</em></span>
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul id="menu">

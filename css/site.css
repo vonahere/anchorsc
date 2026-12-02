@@ -250,3 +250,4 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 @media (max-width:760px){.snow-grid.one{grid-template-columns:1fr}.page-hero{padding:70px 0 110px}}
 .quote.single .wrap{grid-template-columns:1fr;text-align:center}
 .quote.single p{max-width:36rem;margin-left:auto;margin-right:auto}
+.brand-town{display:block;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
