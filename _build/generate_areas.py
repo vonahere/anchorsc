@@ -10,6 +10,15 @@ import html, json, os, datetime
 SITE = "https://anchoryourproperty.com"
 PHONE_DISPLAY = "(508) 685-5658"
 PHONE_TEL = "+15086855658"
+# Update these when the Google review count changes, then rerun the script.
+REVIEW_RATING = "5.0"
+REVIEW_COUNT = 5
+GOOGLE_PROFILE = "https://www.google.com/maps/place/?q=place_id:ChIJieewN3fEIEcRXOssfJMM6gQ"
+GOOGLE_WRITE_REVIEW = "https://search.google.com/local/writereview?placeid=ChIJieewN3fEIEcRXOssfJMM6gQ"
+
+def review_badge():
+    return (f'<a class="g-reviews" href="{GOOGLE_PROFILE}" target="_blank" rel="noopener" aria-label="Rated {REVIEW_RATING} out of 5 from {REVIEW_COUNT} Google reviews">'
+            f'<span class="stars" aria-hidden="true">★★★★★</span><b>{REVIEW_RATING}</b><span>{REVIEW_COUNT} Google reviews</span></a>')
 TODAY = datetime.date.today().isoformat()
 
 # Each town gets its own wording so the pages aren't copies of each other.
@@ -220,6 +229,7 @@ def town_page(t):
           <a href="#sealcoating" class="btn btn-ghost">Sealcoating</a>
           <a href="#snow-plowing" class="btn btn-ghost">Snow Plowing</a>
         </div>
+        {review_badge()}
       </div>
     </div>
   </section>
@@ -301,6 +311,7 @@ def town_page(t):
           <span class="ic">☎</span>
           <span><small>Tap to call</small>{PHONE_DISPLAY}</span>
         </a>
+        <p class="email-line">{review_badge()}</p>
       </div>
     </div>
   </section>
@@ -334,6 +345,7 @@ def areas_index():
         <h1>Towns We Serve <span>Across New England</span></h1>
         <p class="lead">Sealcoating from spring through fall and 24/7 snow plowing all winter, for homes and businesses in these towns and the communities between them. Don't see yours? Call. We probably cover it.</p>
         <div class="hero-ctas"><a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ Call {PHONE_DISPLAY}</a></div>
+        {review_badge()}
       </div>
     </div>
   </section>

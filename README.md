@@ -27,6 +27,8 @@ Each town has its own page, for example `https://anchoryourproperty.com/areas/se
 
 **To add a town or change a town's wording:** edit the `TOWNS` list in that script and run `python3 _build/generate_areas.py` from the repository folder. Or just ask Claude to do it. The script also rebuilds `sitemap.xml`.
 
+**Google review badge:** it shows a fixed rating and count, which Google doesn't update automatically. When your review count changes, change `REVIEW_RATING` and `REVIEW_COUNT` at the top of `_build/generate_areas.py`, plus the matching badge text in `index.html`, then rerun the script. Or ask Claude to do it.
+
 **Shared styling:** all pages use `css/site.css`, so a style change there updates every page.
 
 ## 3. Get found on Google (the biggest wins)
