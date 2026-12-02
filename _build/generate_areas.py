@@ -133,7 +133,7 @@ def head(title, desc, url, extra_schema):
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul id="menu">
-      <li><a href="/#services">Sealcoating</a></li>
+      <li><a href="/#services">Asphalt</a></li>
       <li><a href="/#snow">Snow Plowing</a></li>
       <li><a href="/areas/">Areas</a></li>
       <li><a href="/#faq">FAQ</a></li>
