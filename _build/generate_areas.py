@@ -17,73 +17,61 @@ TOWNS = [
     dict(slug="attleboro", name="Attleboro", st="MA", county="Bristol County", kind="city",
          intro="From downtown and South Attleboro to the neighborhoods off Route 123 and Route 152, Attleboro is our home base, and we're usually the closest crew to your driveway.",
          homes="Attleboro has everything from older homes with tight, sloped driveways near downtown to newer subdivisions with long, wide ones. Older asphalt here often has years of freeze-thaw cracking that needs filling before it's sealed.",
-         commercial="shops, offices and plazas along Route 1 and Route 123, churches, schools and multi-unit properties",
          winter="Being based right here means we're on Attleboro routes first when a storm starts, and back out for cleanup passes as it winds down.",
          nearby=["north-attleborough", "seekonk", "rehoboth", "norton", "mansfield", "pawtucket"]),
     dict(slug="north-attleborough", name="North Attleborough", st="MA", county="Bristol County", kind="town",
          intro="From the Route 1 retail corridor to the neighborhoods around Attleborough Falls and the I-95/I-295 interchange, we keep North Attleborough driveways and lots in shape all year.",
          homes="North Attleborough mixes older village homes with newer cul-de-sac neighborhoods. Many driveways here get heavy road-salt exposure from nearby main roads, which dries asphalt out faster.",
-         commercial="Route 1 retail plazas and restaurants, office parks, churches and condo associations",
          winter="Route 1 businesses need lots open before the first customer arrives, so commercial stops are cleared early and re-checked through long storms.",
          nearby=["attleboro", "plainville", "mansfield", "wrentham", "cumberland"]),
     dict(slug="seekonk", name="Seekonk", st="MA", county="Bristol County", kind="town",
-         intro="From the busy Route 6 and Route 114A shopping strips to quiet neighborhoods near the Rhode Island line, we sealcoat and plow all over Seekonk.",
+         intro="From the busy Route 6 and Route 114A corridors to quiet neighborhoods near the Rhode Island line, we sealcoat and plow all over Seekonk.",
          homes="Seekonk homes tend to sit on larger lots with longer driveways, so crack filling before sealcoating matters: small cracks spread across a long run of asphalt fast.",
-         commercial="Route 6 and Route 114A retail, restaurants, auto businesses and office buildings",
          winter="With big retail lots on Route 6 and long residential driveways, Seekonk storms call for both truck plowing and hand shoveling of walkways and steps.",
          nearby=["rehoboth", "attleboro", "pawtucket"]),
     dict(slug="rehoboth", name="Rehoboth", st="MA", county="Bristol County", kind="town",
          intro="Rehoboth's long rural driveways and back roads off Route 44 and Route 118 are exactly the kind of pavement we like protecting, and plowing.",
          homes="Rehoboth driveways are often long, sometimes with farm or equipment traffic, and they take a beating from sun, water and frost. Sealcoating and crack filling add years before a costly repave.",
-         commercial="farm stands, small businesses, churches and private roads shared by several homes",
          winter="Long rural driveways fill in quickly when snow drifts across open fields, so we plan Rehoboth routes to get back for follow-up passes.",
          nearby=["seekonk", "attleboro", "norton", "taunton"]),
     dict(slug="norton", name="Norton", st="MA", county="Bristol County", kind="town",
-         intro="From neighborhoods along Route 123 and Route 140 to properties near Wheaton College and I-495, Anchor serves homes and businesses across Norton.",
+         intro="From neighborhoods along Route 123 and Route 140 to the I-495 area, Anchor serves homes and businesses across Norton.",
          homes="Norton has a lot of wooded lots where shade and moisture keep driveways damp, which speeds up cracking. Sealcoating seals that moisture out.",
-         commercial="offices, industrial buildings near I-495, churches and multi-family properties",
          winter="Shaded Norton driveways hold ice longer after a storm, so we offer salting and ice-melt treatment along with plowing.",
          nearby=["mansfield", "attleboro", "taunton", "rehoboth"]),
     dict(slug="mansfield", name="Mansfield", st="MA", county="Bristol County", kind="town",
-         intro="From downtown Mansfield and the Route 140 and Route 106 area to the business parks near I-95 and I-495, we handle sealcoating and snow plowing all over town.",
+         intro="From downtown Mansfield and the Route 140 and Route 106 area to the I-95 and I-495 area, we handle sealcoating and snow plowing all over town.",
          homes="Mansfield's mix of downtown homes and newer neighborhoods means driveways of every size and age. We match the prep, from simple cleaning to full crack filling, to what yours actually needs.",
-         commercial="business parks and warehouses, downtown shops, offices, churches and HOAs",
-         winter="Business-park lots need to be clear before shifts start, so we schedule Mansfield commercial stops for early-morning clearing.",
+         winter="Commercial lots need to be clear before the workday starts, so we schedule Mansfield commercial stops for early-morning clearing.",
          nearby=["norton", "foxborough", "north-attleborough", "attleboro"]),
     dict(slug="plainville", name="Plainville", st="MA", county="Norfolk County", kind="town",
          intro="Along Route 1 and Route 106 and in the neighborhoods off I-495, Plainville homeowners and businesses count on us for summer sealcoating and winter plowing.",
          homes="Plainville has plenty of mid-size suburban driveways that are right at the age where sealcoating pays off most: before small cracks become potholes.",
-         commercial="Route 1 businesses, restaurants, offices and condo complexes",
          winter="Route 1 lots and neighborhood driveways are both on our Plainville routes, with commercial lots salted to keep them safe after plowing.",
          nearby=["north-attleborough", "wrentham", "foxborough"]),
     dict(slug="foxborough", name="Foxborough", st="MA", county="Norfolk County", kind="town",
          intro="From the town common to the Route 1 corridor near Patriot Place, Anchor keeps Foxborough pavement sealed in summer and clear in winter.",
          homes="Foxborough driveways range from historic homes near the common to large newer properties, and many see heavy traffic. Regular sealcoating keeps them looking sharp and holding up.",
-         commercial="Route 1 and Route 140 businesses, offices, churches and HOAs",
          winter="Foxborough storms often bring heavy, wet snow, so we plow early and come back to keep driveways and lots from icing over.",
          nearby=["mansfield", "plainville", "wrentham"]),
     dict(slug="wrentham", name="Wrentham", st="MA", county="Norfolk County", kind="town",
          intro="From Route 1 and Route 1A to the neighborhoods around Lake Pearl and the commercial areas near I-495, we sealcoat and plow throughout Wrentham.",
          homes="Wrentham's larger lots and longer driveways benefit from regular sealcoating, which protects a big investment in asphalt for far less than repaving.",
-         commercial="retail and restaurants near I-495, offices, churches and private roads",
-         winter="Longer Wrentham driveways and private roads are plowed by truck, with walkways and steps shoveled by hand on request.",
+         winter="Longer Wrentham driveways are plowed by truck, with walkways and steps shoveled by hand on request.",
          nearby=["plainville", "foxborough", "north-attleborough", "cumberland"]),
     dict(slug="taunton", name="Taunton", st="MA", county="Bristol County", kind="city",
          intro="From the Taunton Green area to commercial lots along Route 44 and Route 140 and the Route 24 corridor, Anchor serves homes and businesses across the city.",
          homes="Taunton has a lot of older city driveways alongside newer neighborhoods. Older asphalt often needs crack filling and patching before it's ready for sealer, and we handle both.",
-         commercial="Route 44 and Route 140 retail, offices, industrial buildings, churches and apartment complexes",
-         winter="Taunton commercial lots and apartment complexes need lanes and spaces cleared fast, and we offer seasonal plans or per-storm service.",
+         winter="Taunton commercial lots need lanes and spaces cleared fast, and we offer seasonal plans or per-storm service.",
          nearby=["norton", "rehoboth"]),
     dict(slug="pawtucket", name="Pawtucket", st="RI", county="Providence County", kind="city",
-         intro="Just over the line from Attleboro, we sealcoat and plow Pawtucket driveways, multi-family homes and commercial lots near I-95.",
-         homes="Pawtucket has many tightly packed city driveways and shared lots at multi-family homes. Clean edges and careful sealing matter when space is tight.",
-         commercial="multi-family buildings, small businesses, mills converted to offices, and churches",
+         intro="Just over the line from Attleboro, we sealcoat and plow Pawtucket driveways and commercial lots near I-95.",
+         homes="Pawtucket has many tightly packed city driveways and shared lots. Clean edges and careful sealing matter when space is tight.",
          winter="City driveways leave little room to pile snow, so in Pawtucket we plow carefully and shovel walkways and steps by hand.",
          nearby=["cumberland", "seekonk", "attleboro"]),
     dict(slug="cumberland", name="Cumberland", st="RI", county="Providence County", kind="town",
          intro="From the Route 114 and Route 120 neighborhoods to the Diamond Hill area's hillside driveways, Anchor serves homes and businesses across Cumberland.",
          homes="Hillside driveways in Cumberland shed a lot of water, which washes out edges and opens cracks. Crack filling plus sealcoating keeps that water out of the base.",
-         commercial="offices, plazas, churches, schools and condo associations",
          winter="Sloped Cumberland driveways get slick fast, so plowing is paired with salting or ice melt where you need traction.",
          nearby=["pawtucket", "north-attleborough", "wrentham", "attleboro"]),
 ]
@@ -180,7 +168,7 @@ def faqs(t):
         (f"When is the best time to sealcoat in {n}?",
          "Sealer needs warm, dry weather to cure, so we sealcoat from late spring through early fall. Most driveways do best with a fresh coat every 2 to 3 years."),
         (f"Do you work on commercial parking lots in {n}?",
-         f"Yes. We sealcoat, crack-fill, patch and stripe commercial lots in {n}, and plow and salt them in winter, including {t['commercial']}."),
+         f"Yes. We sealcoat, crack-fill, patch and stripe commercial lots in {n}, and plow and salt them in winter."),
     ]
 
 def town_page(t):
@@ -238,7 +226,7 @@ def town_page(t):
           <li><b>Driveway sealcoating</b>: a deep black finish that blocks sun, water, salt and oil</li>
           <li><b>Crack filling</b>: keeps water out of the base so cracks don't spread</li>
           <li><b>Patching &amp; repair</b>: potholes and broken sections fixed before sealing</li>
-          <li><b>Line striping</b>: parking stalls, handicap spaces and arrows for {esc(t["commercial"].split(",")[0])} and more</li>
+          <li><b>Line striping</b>: parking stalls, handicap spaces and arrows for commercial lots</li>
         </ul>
       </div>
     </div>
@@ -250,7 +238,7 @@ def town_page(t):
         <span class="badge-247">24/7 Storm Response</span>
         <h2>24/7 Snow Plowing in {esc(n)}</h2>
         <p class="body-text light">{esc(t["winter"])}</p>
-        <p class="body-text light">We plow commercial lots for {esc(t["commercial"])}, and residential driveways on seasonal plans or one-time calls.</p>
+        <p class="body-text light">We plow commercial parking lots and residential driveways, on seasonal plans or one-time calls.</p>
       </div>
       <div class="snow-grid one">
         <article class="snow-card"><div class="body">
