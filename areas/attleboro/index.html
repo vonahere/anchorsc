@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (GTM-MG8ZN7DN) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG8ZN7DN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sealcoating &amp; Snow Removal Attleboro, MA | Anchor</title>
 <meta name="description" content="Sealcoating, crack filling and line striping, plus 24/7 snow removal, salting and ice control in Attleboro, MA. Free estimates: (508) 685-5658.">
@@ -279,6 +286,15 @@
     toggle.setAttribute("aria-expanded", open);
   });
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+  // Count taps on the phone number (shows up in Google Tag Manager / Analytics as "phone_call_click")
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    const data = { link_url: a.getAttribute("href"), link_text: a.textContent.trim().slice(0, 60), page_path: location.pathname };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: "phone_call_click" }, data));
+    if (typeof gtag === "function") gtag("event", "phone_call_click", data);
+  });
 </script>
 </body>
 </html>
