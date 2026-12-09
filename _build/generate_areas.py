@@ -162,7 +162,7 @@ def faqs(t):
     n, p = t["name"], place(t)
     return [
         (f"Do you plow driveways in {n}?",
-         f"Yes. Anchor Sealcoating plows residential driveways and commercial lots in {p}, 24/7 during storms. Choose a seasonal plan so you're cleared automatically every storm, or call {PHONE_DISPLAY} for one-time service."),
+         f"Yes. Anchor Sealcoating handles snow removal for residential driveways and commercial lots in {p}, 24/7 during storms, including plowing, salting and ice control. Choose a seasonal snow management plan so you're cleared automatically every storm, or call {PHONE_DISPLAY} for one-time service."),
         (f"How much does driveway sealcoating cost in {n}?",
          f"It depends on the size and condition of your driveway or lot and how much crack filling or patching it needs. Call {PHONE_DISPLAY} for a free, no-obligation estimate in {n}."),
         (f"When is the best time to sealcoat in {n}?",
@@ -176,13 +176,13 @@ def faqs(t):
 def town_page(t):
     n, p = t["name"], place(t)
     url = f"{SITE}/areas/{t['slug']}/"
-    title = f"Sealcoating & Snow Plowing {p} | Anchor"
-    desc = f"Driveway and parking lot sealcoating, crack filling, line striping and 24/7 snow plowing in {p}. Local crew, free estimates: {PHONE_DISPLAY}."
+    title = f"Sealcoating & Snow Removal {p} | Anchor"
+    desc = f"Sealcoating, crack filling and line striping, plus 24/7 snow removal, salting and ice control in {p}. Free estimates: {PHONE_DISPLAY}."
     fq = faqs(t)
     schema = [
         {"@context": "https://schema.org", "@type": "Service",
          "name": f"Sealcoating and Snow Plowing in {p}",
-         "serviceType": ["Asphalt Sealcoating", "Crack Filling", "Line Striping", "Snow Plowing", "Snow Removal"],
+         "serviceType": ["Asphalt Sealcoating", "Crack Filling", "Line Striping", "Snow Plowing", "Snow Removal", "Snow Management", "Salting", "Ice Control"],
          "provider": {"@type": "HomeAndConstructionBusiness", "@id": f"{SITE}/#business", "name": "Anchor Sealcoating", "telephone": "+1-508-685-5658", "url": f"{SITE}/"},
          "areaServed": {"@type": "City", "name": p, "containedInPlace": {"@type": "AdministrativeArea", "name": f"{t['county']}, {t['st']}"}},
          "url": url},
@@ -243,7 +243,7 @@ def town_page(t):
     <div class="wrap two-col">
       <div>
         <span class="badge-247">24/7 Storm Response</span>
-        <h2>24/7 Snow Plowing in {esc(n)}</h2>
+        <h2>24/7 Snow Removal &amp; Ice Control in {esc(n)}</h2>
         <p class="body-text light">{esc(t["winter"])}</p>
         <p class="body-text light">We plow commercial parking lots and residential driveways, on seasonal plans or one-time calls.</p>
       </div>
@@ -253,7 +253,7 @@ def town_page(t):
           <ul>
             <li>Driveway plowing, day or night</li>
             <li>Walkway, step and stair shoveling</li>
-            <li>Ice melt and end-of-driveway cleanup</li>
+            <li>Salting, ice melt and end-of-driveway cleanup</li>
             <li>Seasonal plans or one-time storms</li>
           </ul>
         </div></article>
@@ -261,9 +261,9 @@ def town_page(t):
           <h3>Commercial</h3>
           <ul>
             <li>Parking lot plowing before you open</li>
-            <li>Salting, sanding and ice management</li>
+            <li>Salting, sanding and ice control</li>
             <li>Sidewalk and entrance clearing</li>
-            <li>Seasonal contracts or per-push pricing</li>
+            <li>Seasonal snow management contracts or per-push pricing</li>
           </ul>
         </div></article>
       </div>
