@@ -139,7 +139,7 @@ def footer():
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Anchor Sealcoating · Attleboro, MA · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span>
-    <span>Sealcoating · Crack Filling · Patching · Line Striping · 24/7 Snow Removal</span>
+    <span><b class="trust-foot">✓ Fully Insured &amp; Licensed</b> · Sealcoating · Crack Filling · Patching · Line Striping · 24/7 Snow Removal</span>
     <nav class="footer-towns" aria-label="Towns we serve">{links}</nav>
   </div>
 </footer>
@@ -167,6 +167,8 @@ def faqs(t):
          f"It depends on the size and condition of your driveway or lot and how much crack filling or patching it needs. Call {PHONE_DISPLAY} for a free, no-obligation estimate in {n}."),
         (f"When is the best time to sealcoat in {n}?",
          "Sealer needs warm, dry weather to cure, so we sealcoat from late spring through early fall. Most driveways do best with a fresh coat every 2 to 3 years."),
+        (f"Are you insured and licensed to work in {n}?",
+         f"Yes. Anchor Sealcoating is fully insured and licensed for sealcoating, asphalt work and snow plowing in {p}. Ask for proof of insurance when you call."),
         (f"Do you work on commercial parking lots in {n}?",
          f"Yes. We sealcoat, crack-fill, patch and stripe commercial lots in {n}, and plow and salt them in winter."),
     ]
@@ -207,6 +209,11 @@ def town_page(t):
           <a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ Call for a Free Estimate</a>
           <a href="#sealcoating" class="btn btn-ghost">Sealcoating</a>
           <a href="#snow-plowing" class="btn btn-ghost">Snow Plowing</a>
+        </div>
+        <div class="hero-badges">
+          <div><b>✓</b> Fully Insured &amp; Licensed</div>
+          <div><b>✓</b> 24/7 Storm Response</div>
+          <div><b>✓</b> Free Estimates</div>
         </div>
       </div>
     </div>
@@ -289,6 +296,7 @@ def town_page(t):
           <span class="ic">☎</span>
           <span><small>Tap to call</small>{PHONE_DISPLAY}</span>
         </a>
+        <p class="trust-line">✓ Fully insured &amp; licensed &nbsp;·&nbsp; ✓ Free estimates</p>
       </div>
     </div>
   </section>
@@ -322,6 +330,7 @@ def areas_index():
         <h1>Towns We Serve <span>Across New England</span></h1>
         <p class="lead">Sealcoating from spring through fall and 24/7 snow plowing all winter, for homes and businesses in these towns and the communities between them. Don't see yours? Call. We probably cover it.</p>
         <div class="hero-ctas"><a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ Call {PHONE_DISPLAY}</a></div>
+        <div class="hero-badges"><div><b>✓</b> Fully Insured &amp; Licensed</div><div><b>✓</b> 24/7 Storm Response</div><div><b>✓</b> Free Estimates</div></div>
       </div>
     </div>
   </section>
