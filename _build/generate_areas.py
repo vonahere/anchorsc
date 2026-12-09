@@ -87,12 +87,14 @@ def head(title, desc, url, extra_schema):
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (GTM-MG8ZN7DN) -->
+<!-- Google Analytics (G-Z7694HGKLV) + Google Tag Manager (GTM-MG8ZN7DN) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7694HGKLV"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG8ZN7DN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
+  gtag('config', 'G-Z7694HGKLV');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
