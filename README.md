@@ -27,6 +27,8 @@ Each town has its own page, for example `https://anchoryourproperty.com/areas/se
 
 **To add a town or change a town's wording:** edit the `TOWNS` list in that script and run `python3 _build/generate_areas.py` from the repository folder. Or just ask Claude to do it. The script also rebuilds `sitemap.xml`.
 
+**Seasonal plow sign-up form (homepage, #signup):** each sign-up is emailed to alex@anchoryourproperty.com through Web3Forms (web3forms.com). The access key is `WEB3FORMS_KEY` in the script at the bottom of `index.html`; Web3Forms keys are meant to be public. Successful sign-ups are also sent to Google Analytics as `snow_signup_submit`.
+
 **Shared styling:** all pages use `css/site.css`, so a style change there updates every page.
 
 ## 3. Get found on Google (the biggest wins)

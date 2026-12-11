@@ -201,7 +201,7 @@
         <div class="hero-ctas">
           <a href="tel:+15086855658" class="btn btn-primary">☎ Call 24/7: (508) 685-5658</a>
           <a href="#how-it-works" class="btn btn-ghost">How It Works</a>
-          <a href="#plans" class="btn btn-ghost">Seasonal Plans</a>
+          <a href="#signup" class="btn btn-ghost">Sign Up Online</a>
         </div>
         <div class="hero-badges">
           <div><b>✓</b> 24/7 Storm Response</div>
@@ -281,7 +281,7 @@
       </div>
       <div class="snow-cta">
         <a href="tel:+15086855658" class="btn btn-primary">Call 24/7: (508) 685-5658</a>
-        <a href="#plans" class="btn btn-ghost">See Seasonal Plans</a>
+        <a href="#signup" class="btn btn-ghost">Sign Up Online</a>
         <p>Spots on our route fill up fast, so call to reserve yours.</p>
       </div>
     </div>
@@ -330,7 +330,98 @@
           </ul>
         </div>
       </div>
-      <p class="more-link"><a href="tel:+15086855658">Call (508) 685-5658 to reserve a seasonal spot →</a></p>
+      <p class="more-link"><a href="#signup">Sign up online in about a minute →</a> &nbsp;or call <a href="tel:+15086855658">(508) 685-5658</a></p>
+    </div>
+  </section>
+
+  <section id="signup" class="signup">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Sign Up Online</span>
+        <h2>Reserve Your Spot on Our Plow Route</h2>
+        <p>Takes about a minute. Tell us about your property and we'll call to confirm your spot and price. No payment now, and no commitment until you approve the price.</p>
+      </div>
+
+      <form id="signup-form" class="signup-card" novalidate>
+        <ol class="su-steps" aria-hidden="true">
+          <li class="on"><span>1</span>Property</li>
+          <li><span>2</span>Details</li>
+          <li><span>3</span>Contact</li>
+        </ol>
+
+        <!-- Step 1 -->
+        <fieldset class="su-step" data-step="1">
+          <legend>What do you need plowed?</legend>
+          <div class="su-choices">
+            <label class="su-choice"><input type="radio" name="property_type" value="Home driveway" required><span class="su-ic" aria-hidden="true">🏠</span><b>Home driveway</b><small>Driveway, walkways and steps</small></label>
+            <label class="su-choice"><input type="radio" name="property_type" value="Business parking lot"><span class="su-ic" aria-hidden="true">🏢</span><b>Business parking lot</b><small>Lots, entrances and sidewalks</small></label>
+          </div>
+          <p class="su-err" data-for="property_type">Choose one to continue.</p>
+          <div class="su-nav"><span></span><button type="button" class="btn btn-primary su-next">Next →</button></div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="su-step" data-step="2" hidden>
+          <legend>Tell us about the property</legend>
+          <div class="su-grid">
+            <div class="full"><label for="su-address">Street address</label><input id="su-address" name="address" autocomplete="street-address" required placeholder="123 Main St"></div>
+            <div><label for="su-town">Town</label>
+              <select id="su-town" name="town" required>
+                <option value="">Choose your town</option>
+                <option>Attleboro</option><option>North Attleborough</option><option>Seekonk</option><option>Rehoboth</option><option>Norton</option><option>Mansfield</option><option>Plainville</option><option>Foxborough</option><option>Wrentham</option><option>Taunton</option><option>Pawtucket, RI</option><option>Cumberland, RI</option><option>Other nearby town</option>
+              </select>
+            </div>
+            <div><label for="su-size">Size</label>
+              <select id="su-size" name="size" required>
+                <option value="">Choose a size</option>
+                <optgroup label="Home driveway" data-type="Home driveway">
+                  <option>1-car driveway</option><option>2-car driveway</option><option>3+ car or long driveway</option>
+                </optgroup>
+                <optgroup label="Business parking lot" data-type="Business parking lot">
+                  <option>Small lot (under 20 spaces)</option><option>Medium lot (20–75 spaces)</option><option>Large lot (75+ spaces)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="full">
+              <span class="su-label">Add-ons (optional)</span>
+              <div class="su-checks">
+                <label><input type="checkbox" name="extras" value="Walkway & step shoveling"> Walkway &amp; step shoveling</label>
+                <label><input type="checkbox" name="extras" value="Salting / ice melt"> Salting / ice melt</label>
+                <label><input type="checkbox" name="extras" value="Ice control after storms"> Ice control after storms</label>
+                <label><input type="checkbox" name="extras" value="End-of-driveway plow pile cleanup"> End-of-driveway pile cleanup</label>
+              </div>
+            </div>
+          </div>
+          <p class="su-err" data-for="step2">Please fill in your address, town and size.</p>
+          <div class="su-nav"><button type="button" class="btn btn-ghost-dark su-back">← Back</button><button type="button" class="btn btn-primary su-next">Next →</button></div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="su-step" data-step="3" hidden>
+          <legend>How do we reach you?</legend>
+          <div class="su-grid">
+            <div><label for="su-name">Name</label><input id="su-name" name="name" autocomplete="name" required></div>
+            <div><label for="su-phone">Phone</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(508) 555-0123"></div>
+            <div class="full"><label for="su-email">Email (optional)</label><input id="su-email" name="email" type="email" autocomplete="email"></div>
+            <div class="full"><label for="su-notes">Anything we should know? (optional)</label><textarea id="su-notes" name="notes" rows="3" placeholder="Gate code, where to pile snow, curbs or obstacles…"></textarea></div>
+          </div>
+          <input type="checkbox" name="botcheck" class="su-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="su-err" data-for="step3">Please add your name and a phone number we can call.</p>
+          <div class="su-nav"><button type="button" class="btn btn-ghost-dark su-back">← Back</button><button type="submit" class="btn btn-primary su-submit">Reserve My Spot</button></div>
+          <p class="su-fine">We'll only use your info to contact you about snow removal.</p>
+        </fieldset>
+
+        <!-- Done -->
+        <div class="su-done" hidden>
+          <div class="su-check" aria-hidden="true">✓</div>
+          <h3>You're on the list!</h3>
+          <p>Thanks. We'll call you shortly to confirm your spot and price. Need us sooner? Call <a href="tel:+15086855658">(508) 685-5658</a>.</p>
+        </div>
+        <div class="su-fail" hidden>
+          <h3>That didn't go through</h3>
+          <p>Sorry, something went wrong sending your sign-up. Please call <a href="tel:+15086855658">(508) 685-5658</a> and we'll get you on the route.</p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -471,6 +562,93 @@
     window.dataLayer.push(Object.assign({ event: "phone_call_click" }, data));
     if (typeof gtag === "function") gtag("event", "phone_call_click", data);
   });
+  // ===== Seasonal snow sign-up form (sends to Web3Forms -> alex@anchoryourproperty.com) =====
+  (function () {
+    const WEB3FORMS_KEY = "476df239-a9a7-42c1-b3c2-2ba86d776dfb"; // paste the access key from web3forms.com here
+    const form = document.getElementById("signup-form");
+    if (!form) return;
+    const steps = [...form.querySelectorAll(".su-step")];
+    const dots = [...form.querySelectorAll(".su-steps li")];
+    const sizeSel = form.querySelector("#su-size");
+    let cur = 0;
+
+    function show(i) {
+      steps.forEach((s, n) => (s.hidden = n !== i));
+      dots.forEach((d, n) => { d.classList.toggle("on", n === i); d.classList.toggle("done", n < i); });
+      cur = i;
+      const first = steps[i].querySelector("input:not([type=hidden]):not(.su-hp), select, textarea");
+      if (first && i > 0) first.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function err(key, on) { const e = form.querySelector(`.su-err[data-for="${key}"]`); if (e) e.classList.toggle("show", on); }
+    function need(el) { const ok = el.value.trim() !== ""; el.classList.toggle("invalid", !ok); return ok; }
+
+    function syncSizes() {
+      const type = (form.querySelector('input[name="property_type"]:checked') || {}).value;
+      sizeSel.querySelectorAll("optgroup").forEach(g => { g.hidden = !!type && g.dataset.type !== type; g.disabled = g.hidden; });
+      const opt = sizeSel.selectedOptions[0];
+      if (opt && opt.parentElement.tagName === "OPTGROUP" && opt.parentElement.disabled) sizeSel.value = "";
+    }
+    form.querySelectorAll('input[name="property_type"]').forEach(r => r.addEventListener("change", () => { err("property_type", false); syncSizes(); }));
+
+    function valid(i) {
+      if (i === 0) { const ok = !!form.querySelector('input[name="property_type"]:checked'); err("property_type", !ok); return ok; }
+      if (i === 1) { const ok = [form.address, form.town, form.size].map(need).every(Boolean); err("step2", !ok); return ok; }
+      if (i === 2) {
+        const nameOk = need(form.name);
+        const digits = form.phone.value.replace(/\D/g, "");
+        const phoneOk = digits.length >= 10; form.phone.classList.toggle("invalid", !phoneOk);
+        const emailOk = !form.email.value || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value); form.email.classList.toggle("invalid", !emailOk);
+        const ok = nameOk && phoneOk && emailOk; err("step3", !ok); return ok;
+      }
+      return true;
+    }
+    form.querySelectorAll(".su-next").forEach(b => b.addEventListener("click", () => { if (valid(cur)) show(cur + 1); }));
+    form.querySelectorAll(".su-back").forEach(b => b.addEventListener("click", () => show(cur - 1)));
+    function clearErr(e) { e.target.classList.remove("invalid"); steps[cur].querySelectorAll(".su-err.show").forEach(x => x.classList.remove("show")); }
+    form.addEventListener("input", clearErr);
+    form.addEventListener("change", clearErr);
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!valid(2)) return;
+      if (form.botcheck.checked) return;
+      const btn = form.querySelector(".su-submit");
+      btn.disabled = true; btn.textContent = "Sending…";
+      const extras = [...form.querySelectorAll('input[name="extras"]:checked')].map(x => x.value).join(", ") || "None";
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `New seasonal plow sign-up: ${form.name.value} (${form.town.value})`,
+        from_name: "Anchor Sealcoating website",
+        "Property type": form.property_type.value,
+        "Address": form.address.value,
+        "Town": form.town.value,
+        "Size": form.size.value,
+        "Add-ons": extras,
+        "Name": form.name.value,
+        "Phone": form.phone.value,
+        "Email": form.email.value || "(not given)",
+        "Notes": form.notes.value || "(none)",
+        "Page": location.href
+      };
+      if (form.email.value) payload.replyto = form.email.value;
+      let ok = false;
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload)
+        });
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && j.success !== false;
+      } catch (_) { ok = false; }
+      steps.forEach(s => (s.hidden = true));
+      form.querySelector(".su-steps").hidden = true;
+      form.querySelector(ok ? ".su-done" : ".su-fail").hidden = false;
+      const data = { property_type: form.property_type.value, town: form.town.value, page_path: location.pathname };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: ok ? "snow_signup_submit" : "snow_signup_error" }, data));
+      if (typeof gtag === "function") gtag("event", ok ? "snow_signup_submit" : "snow_signup_error", data);
+    });
+  })();
 </script>
 </body>
 </html>
