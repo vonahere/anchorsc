@@ -134,6 +134,7 @@ def head(title, desc, url, extra_schema):
       <li><a href="/sealcoating/">Asphalt</a></li>
       <li><a href="/areas/">Areas</a></li>
       <li><a href="/#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ {PHONE_DISPLAY}</a></li>
     </ul>
   </nav>
@@ -355,7 +356,7 @@ def areas_index():
   <section>
     <div class="wrap">{cards}
     </div>
-  </section>
+  </section>''' + call_section("Call for snow removal or a free estimate", "One quick call gets you on our plow route or gets you a price, wherever you are in our service area.") + '''
 </main>
 ''' + footer()
 
