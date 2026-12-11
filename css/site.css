@@ -255,3 +255,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .trust-line{margin-top:1.2rem;font-weight:600;color:var(--line);font-size:1rem}
 .quote.single .trust-line{margin-top:1.4rem}
 .trust-foot{color:var(--line);font-weight:600}
+.more-link{margin-top:1.6rem;font-weight:600}
+.more-link a{color:var(--line-dark)}
+.snow .more-link a{color:var(--line)}
