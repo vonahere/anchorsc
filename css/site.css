@@ -309,3 +309,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .signup-card .su-choice{display:flex;flex-direction:column;margin:0}
 .su-choice b,.su-choice small{display:block}
 .signup-card [hidden]{display:none !important}
+/* Truck banner */
+.truck-banner{padding:0;background:#050d18;line-height:0}
+.truck-banner img{width:100%;height:auto;display:block}
