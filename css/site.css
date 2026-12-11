@@ -309,7 +309,3 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .signup-card .su-choice{display:flex;flex-direction:column;margin:0}
 .su-choice b,.su-choice small{display:block}
 .signup-card [hidden]{display:none !important}
-/* Footer background: full-width plow truck photo, darkened so text stays readable */
-footer{position:relative;overflow:hidden;padding:3.2rem 0;background:#081320 url("../images/anchor-plow-truck-footer-wide.webp") center 68% / cover no-repeat}
-footer::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,32,.92) 0%,rgba(8,19,32,.86) 50%,rgba(8,19,32,.72) 100%);pointer-events:none}
-footer .wrap{position:relative;z-index:1}
