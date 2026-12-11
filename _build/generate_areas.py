@@ -80,7 +80,7 @@ BY_SLUG = {t["slug"]: t for t in TOWNS}
 def esc(s): return html.escape(s, quote=True)
 def place(t): return f'{t["name"]}, {t["st"]}'
 
-LOGO_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#f5b301" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v35M20 27h24M12 37c2 10 10 16 20 16s18-6 20-16"/><path d="M8 40l4-4 4 4M48 40l4-4 4 4"/></g></svg>'
+LOGO_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#7cc6ff" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v35M20 27h24M12 37c2 10 10 16 20 16s18-6 20-16"/><path d="M8 40l4-4 4 4M48 40l4-4 4 4"/></g></svg>'
 
 def head(title, desc, url, extra_schema):
     return f'''<!DOCTYPE html>
@@ -101,7 +101,7 @@ def head(title, desc, url, extra_schema):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#17191c">
+<meta name="theme-color" content="#0d1b2a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -130,8 +130,8 @@ def head(title, desc, url, extra_schema):
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul id="menu">
-      <li><a href="/#services">Asphalt</a></li>
-      <li><a href="/#snow">Snow Plowing</a></li>
+      <li><a href="/#snow">Snow Removal</a></li>
+      <li><a href="/sealcoating/">Asphalt</a></li>
       <li><a href="/areas/">Areas</a></li>
       <li><a href="/#faq">FAQ</a></li>
       <li><a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ {PHONE_DISPLAY}</a></li>
@@ -359,8 +359,169 @@ def areas_index():
 </main>
 ''' + footer()
 
+
+# ---------- Service pages (/snow-removal/ and /sealcoating/) ----------
+def town_link_list():
+    return "".join(f'<li><a href="/areas/{t["slug"]}/">{esc(place(t))}</a></li>' for t in TOWNS)
+
+def faq_block(items):
+    html_items = "\n".join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in items)
+    schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return html_items, schema
+
+def service_schema(name, types, url, crumb):
+    return [
+        {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": types,
+         "provider": {"@type": "HomeAndConstructionBusiness", "@id": f"{SITE}/#business", "name": "Anchor Sealcoating", "telephone": "+1-508-685-5658", "url": f"{SITE}/"},
+         "areaServed": [{"@type": "City", "name": place(t)} for t in TOWNS], "url": url},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]},
+    ]
+
+def schema_tags(items):
+    return "\n".join(f'<script type="application/ld+json">\n{json.dumps(x, indent=1)}\n</script>' for x in items)
+
+def tiles(items):
+    return "".join(f'\n        <article class="service"><h3>{esc(h)}</h3><p>{esc(b)}</p></article>' for h, b in items)
+
+def steps(items):
+    return "".join(f'<div class="step"><h3>{esc(h)}</h3><p>{esc(b)}</p></div>' for h, b in items)
+
+def call_section(heading, text):
+    return (
+        '\n  <section id="contact" class="quote single">\n    <div class="wrap">\n      <div>\n'
+        '        <span class="eyebrow">Free Estimate</span>\n'
+        f'        <h2>{esc(heading)}</h2>\n'
+        f'        <p style="opacity:.85;font-size:1.1rem">{esc(text)}</p>\n'
+        f'        <a href="tel:{PHONE_TEL}" class="call-big" aria-label="Call Anchor Sealcoating at 508-685-5658">\n'
+        '          <span class="ic">☎</span>\n'
+        f'          <span><small>Tap to call</small>{PHONE_DISPLAY}</span>\n'
+        '        </a>\n'
+        '        <p class="trust-line">✓ Fully insured &amp; licensed &nbsp;·&nbsp; ✓ Free estimates</p>\n'
+        '      </div>\n    </div>\n  </section>')
+
+def page_hero(crumb, eyebrow, h1a, h1b, lead, buttons):
+    btns = "".join(f'\n          <a href="{h}" class="btn btn-ghost">{esc(l)}</a>' for l, h in buttons)
+    return (
+        '\n  <section class="hero page-hero">\n    <div class="wrap">\n      <div>\n'
+        f'        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>{esc(crumb)}</span></nav>\n'
+        f'        <span class="eyebrow">{esc(eyebrow)}</span>\n'
+        f'        <h1>{esc(h1a)} <span>{esc(h1b)}</span></h1>\n'
+        f'        <p class="lead">{esc(lead)}</p>\n'
+        '        <div class="hero-ctas">\n'
+        f'          <a href="tel:{PHONE_TEL}" class="btn btn-primary">☎ Call {PHONE_DISPLAY}</a>{btns}\n'
+        '        </div>\n'
+        '        <div class="hero-badges">\n'
+        '          <div><b>✓</b> Fully Insured &amp; Licensed</div>\n'
+        '          <div><b>✓</b> 24/7 Storm Response</div>\n'
+        '          <div><b>✓</b> Free Estimates</div>\n'
+        '        </div>\n'
+        '      </div>\n    </div>\n  </section>')
+
+def towns_section(title):
+    return (
+        '\n  <section>\n    <div class="wrap">\n'
+        '      <span class="eyebrow">Service Area</span>\n'
+        f'      <h2>{esc(title)}</h2>\n'
+        f'      <ul class="areas town-links">{town_link_list()}</ul>\n'
+        f'      <p class="body-text" style="margin-top:1.2rem">Don\'t see your town? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. We probably cover it.</p>\n'
+        '    </div>\n  </section>')
+
+def asphalt_page():
+    url = f"{SITE}/sealcoating/"
+    title = "Sealcoating, Crack Filling & Line Striping | Anchor"
+    desc = f"Driveway and parking lot sealcoating, hot-pour crack filling, patching and line striping in Attleboro and surrounding towns. Free estimates: {PHONE_DISPLAY}."
+    faq_items = [
+        ("How often should I sealcoat my driveway?",
+         "With Massachusetts freeze-thaw cycles, most driveways do best with a fresh coat every 2 to 3 years. Busy commercial lots may need it more often."),
+        ("When is sealcoating season?",
+         "Sealer needs warm, dry weather to cure, so we sealcoat from late spring through early fall. Booking early gets you the best dates."),
+        ("How long before I can drive on it?",
+         "You can usually walk on it after a few hours and drive on it after 24 to 48 hours, depending on the weather."),
+        ("Do you fill cracks before sealcoating?",
+         "Yes. Cracks are cleaned and filled first so water can't get under the sealer and into the base. Sealing over open cracks just hides them for a season."),
+        ("How much does sealcoating cost?",
+         f"It depends on the size and condition of your driveway or lot and how much crack filling or patching it needs. Call {PHONE_DISPLAY} for a free, no-obligation estimate."),
+    ]
+    faq_html, faq_schema = faq_block(faq_items)
+    schema = schema_tags(service_schema("Asphalt Sealcoating & Repair",
+        ["Asphalt Sealcoating", "Crack Filling", "Asphalt Patching", "Line Striping"], url, "Sealcoating") + [faq_schema])
+    services = tiles([
+        ("Sealcoating", "A commercial-grade sealer applied in even coats that blocks sun, water, salt and oil and restores a deep black finish."),
+        ("Crack Filling", "Hot-pour rubberized filler keeps water out of the base so small cracks don't spread into potholes."),
+        ("Patching & Repair", "Potholes and broken sections cut out and patched so the surface is safe and smooth again."),
+        ("Line Striping", "Crisp parking stalls, handicap spaces, arrows and curb markings for commercial lots."),
+    ])
+    how = steps([
+        ("Free Estimate", "We look at your pavement, measure it and give you a clear price with no pressure."),
+        ("Clean & Prep", "We clean and edge the surface and treat oil and gas stains so the sealer bonds."),
+        ("Fill & Repair", "Cracks are filled and damaged spots patched before any sealer goes down."),
+        ("Seal & Cure", "Sealer goes on in even coats. Stay off it for about 24 to 48 hours while it cures."),
+    ])
+    body = page_hero("Sealcoating", "Asphalt Care · Homes & Businesses", "Sealcoating, Crack Filling &", "Line Striping",
+        "Protect your driveway or parking lot from sun, water, salt and freeze-thaw damage, and make it look new again, for a fraction of what repaving costs.",
+        [("Our process", "#process"), ("Before & after", "#before-after")])
+    body += f"""
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <h2>Asphalt Services</h2>
+        <p>Every service it takes to keep asphalt sealed, smooth and looking sharp, for driveways and commercial lots.</p>
+      </div>
+      <div class="services-grid">{services}
+      </div>
+    </div>
+  </section>
+
+  <section id="before-after" class="compare" aria-label="Before and after sealcoating photos">
+    <div class="wrap">
+      <div class="pane before"><img src="/images/cracked-asphalt-before-sealcoating.webp" alt="Cracked, faded asphalt pavement before sealcoating" width="820" height="548" loading="lazy" decoding="async"><h3>Before Sealcoating</h3><p>Faded, gray and cracking: open to water and stains.</p></div>
+      <div class="pane after"><img src="/images/sealcoated-driveway-after.webp" alt="Freshly sealcoated black asphalt driveway" width="1000" height="691" loading="lazy" decoding="async"><h3>After Sealcoating</h3><p>Deep black and sealed tight against water, salt and sun.</p></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our Process</span>
+        <h2>How We Sealcoat Your Driveway or Lot</h2>
+        <p>Good sealcoating is mostly prep. We do it right so the sealer bonds and lasts.</p>
+      </div>
+      <div class="steps">{how}</div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>Sealcoating Questions</h2>
+{faq_html}
+      </div>
+      <div class="town-card">
+        <h3>Why sealcoat?</h3>
+        <ul class="check-list">
+          <li><b>Blocks UV rays</b> that fade and dry out asphalt</li>
+          <li><b>Seals out water</b> before it turns into cracks and potholes</li>
+          <li><b>Resists</b> gas, oil and road salt</li>
+          <li><b>Restores</b> a rich, like-new black finish</li>
+          <li><b>Costs far less</b> than repaving down the road</li>
+        </ul>
+        <p class="body-text" style="margin-top:1rem">In winter, we keep that pavement clear too. <a href="/#snow">See snow removal →</a></p>
+      </div>
+    </div>
+  </section>
+"""
+    body += towns_section("Sealcoating Across Our Service Area")
+    body += call_section("Call for a free sealcoating estimate", "One quick call gets you a straight answer and a price for your driveway or parking lot.")
+    return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
+
 def sitemap():
-    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/areas/", "0.8", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
+    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
     imgs = ["sealcoated-driveway-after.webp", "cracked-asphalt-before-sealcoating.webp", "commercial-snow-plowing-attleboro-ma.webp",
             "residential-driveway-snow-plowing-attleboro-ma.webp", "anchor-sealcoating-attleboro-ma.jpg"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -379,5 +540,8 @@ if __name__ == "__main__":
         os.makedirs(f"areas/{t['slug']}", exist_ok=True)
         open(f"areas/{t['slug']}/index.html", "w").write(town_page(t))
     open("areas/index.html", "w").write(areas_index())
+    for folder, fn in [("sealcoating", asphalt_page)]:
+        os.makedirs(folder, exist_ok=True)
+        open(f"{folder}/index.html", "w").write(fn())
     open("sitemap.xml", "w").write(sitemap())
     print(f"Built {len(TOWNS)} town pages, areas/index.html and sitemap.xml")
