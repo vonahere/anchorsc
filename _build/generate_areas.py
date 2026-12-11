@@ -80,7 +80,7 @@ BY_SLUG = {t["slug"]: t for t in TOWNS}
 def esc(s): return html.escape(s, quote=True)
 def place(t): return f'{t["name"]}, {t["st"]}'
 
-LOGO_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#f5b301" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v35M20 27h24M12 37c2 10 10 16 20 16s18-6 20-16"/><path d="M8 40l4-4 4 4M48 40l4-4 4 4"/></g></svg>'
+LOGO_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#7cc6ff" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="5"/><path d="M32 17v35M20 27h24M12 37c2 10 10 16 20 16s18-6 20-16"/><path d="M8 40l4-4 4 4M48 40l4-4 4 4"/></g></svg>'
 
 def head(title, desc, url, extra_schema):
     return f'''<!DOCTYPE html>
@@ -101,7 +101,7 @@ def head(title, desc, url, extra_schema):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#17191c">
+<meta name="theme-color" content="#0d1b2a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
