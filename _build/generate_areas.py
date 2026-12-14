@@ -75,6 +75,333 @@ TOWNS = [
          winter="Sloped Cumberland driveways get slick fast, so plowing is paired with salting or ice melt where you need traction.",
          nearby=["pawtucket", "north-attleborough", "wrentham", "attleboro"]),
 ]
+
+# Extra per-town content (titles, second paragraphs, lists, notes and town-specific FAQs).
+# Kept separate from TOWNS above so each town's wording is easy to find and edit.
+TOWN_EXTRA = {
+    'attleboro': {'title': 'Sealcoating & Snow Removal Attleboro, MA | Anchor',
+         'desc': 'Attleboro-based crew for driveway sealcoating, crack filling and line striping, plus 24/7 snow plowing and salting. Free estimates: (508) '
+                 '685-5658.',
+         'seal_h2': 'Driveway & Parking Lot Sealcoating in Attleboro',
+         'homes2': "Because we're based in town, an Attleboro estimate is a short drive for us, and no job is too small, from a single driveway to a handful "
+                   'of cracks before they spread.',
+         'seal_list': [('Tight downtown driveways', 'hand-edged along walks, curbs and foundations'),
+                       ('Long subdivision driveways', "crack filling first so small cracks don't spread"),
+                       ('Hebronville, Dodgeville & Briggs Corner', 'older pavement patched before sealing'),
+                       ('Small business lots', 'sealcoating and fresh line striping in one visit')],
+         'snow_h2': '24/7 Snow Plowing & Salting in Attleboro',
+         'winter2': 'Steep driveways near downtown get salted as well as plowed, and South Attleboro commercial lots are cleared ahead of the morning rush '
+                    'along Route 1 and Route 1A.',
+         'notes_h': 'Good to know in Attleboro',
+         'notes': ['<b>Closest crew:</b> our home base, so Attleboro is first on the route',
+                   '<b>Sloped driveways:</b> ask about salting along with plowing',
+                   '<b>Book sealcoating early:</b> getting on the spring schedule early gets you the best dates'],
+         'faqs': [('Are you actually based in Attleboro?',
+                   'Yes. Anchor Sealcoating is locally owned and based in Attleboro, so Attleboro driveways and lots are the closest stops on our routes in '
+                   'every season.'),
+                  ('Do you plow steep driveways near downtown Attleboro?',
+                   'Yes. We plow sloped driveways and pair them with salting or ice melt so they have traction once the snow is cleared. Mention the slope '
+                   "when you sign up and we'll plan for it."),
+                  ('Can you sealcoat and stripe a small business lot in Attleboro?',
+                   'Yes. We clean, crack-fill, sealcoat and then restripe parking stalls, handicap spaces and arrows, so a small lot is finished in one '
+                   'project. Call (508) 685-5658 for a free estimate.'),
+                  ('Do you serve South Attleboro, Hebronville and Briggs Corner?',
+                   'Yes. We cover all of Attleboro, including South Attleboro, Hebronville, Dodgeville and Briggs Corner, for both sealcoating and snow '
+                   'removal.')]},
+    'north-attleborough': {'title': 'Sealcoating & Snow Plowing North Attleborough, MA | Anchor',
+         'desc': 'Sealcoating, crack filling and striping for North Attleborough driveways and Route 1 lots, plus 24/7 snow plowing and salting. Call (508) '
+                 '685-5658.',
+         'seal_h2': 'Sealcoating & Crack Filling in North Attleborough',
+         'homes2': 'Salt-dried asphalt turns gray and brittle at the edges first. A fresh sealcoat restores the binder on top, and we fill edge cracks '
+                   'before they let water under the driveway.',
+         'seal_list': [('Salt-exposed driveways', 'resealed before gray, brittle edges crack'),
+                       ('Cul-de-sac neighborhoods', 'wide turnaround driveways sealed in one visit'),
+                       ('Attleborough Falls & Adamsdale', 'older village asphalt patched before sealing'),
+                       ('Route 1 retail lots', 'crack filling, sealcoating and restriping')],
+         'snow_h2': 'Commercial & Residential Snow Plowing in North Attleborough',
+         'winter2': "In the neighborhoods, we clear driveways and come back for the plow pile the town leaves at the end, so you're not stuck shoveling a "
+                    'wall of heavy snow.',
+         'notes_h': 'Good to know in North Attleborough',
+         'notes': ['<b>Road salt:</b> driveways near main roads usually need sealing more often',
+                   '<b>Retail lots:</b> plowed before opening and re-checked in long storms',
+                   '<b>Plow piles:</b> end-of-driveway cleanup is part of residential service'],
+         'faqs': [('How often should I sealcoat a North Attleborough driveway near a main road?',
+                   'Most driveways do well with a coat every 2 to 3 years, but driveways that take a lot of road salt dry out faster and may need it on the '
+                   "shorter end. We'll tell you honestly at the estimate whether yours is due."),
+                  ('Do you plow retail and office lots on Route 1 in North Attleborough?',
+                   'Yes. We plow, salt and clear entrances for commercial lots along Route 1, scheduled so lots are open before business hours, with '
+                   'seasonal contracts or per-push pricing.'),
+                  ('Will you clear the snow the town plow leaves at the end of my driveway?',
+                   'Yes. End-of-driveway plow-pile cleanup is part of our residential snow service in North Attleborough.'),
+                  ('Do you work in Attleborough Falls and Adamsdale?',
+                   'Yes. We serve all of North Attleborough, including Attleborough Falls, Adamsdale and the neighborhoods off Route 1 and Route 152.')]},
+    'seekonk': {'title': 'Sealcoating & Snow Removal Seekonk, MA | Anchor',
+         'desc': 'Long-driveway sealcoating and crack filling in Seekonk, plus 24/7 plowing for Route 6 lots and homes near the RI line. Free estimates: '
+                 '(508) 685-5658.',
+         'seal_h2': 'Long-Driveway Sealcoating in Seekonk',
+         'homes2': 'On a long driveway, we look closely at the apron by the street and the turnaround near the garage, where tires twist and wear asphalt '
+                   'fastest, and patch those spots before sealing.',
+         'seal_list': [('Long residential driveways', 'cracks filled along the full length first'),
+                       ('Aprons & turnarounds', 'worn, high-traffic spots patched before sealing'),
+                       ('Route 6 commercial lots', 'sealcoating plus crisp new stall striping'),
+                       ('Homes near the RI line', 'same crew and pricing as the rest of Seekonk')],
+         'snow_h2': 'Driveway & Parking Lot Plowing in Seekonk',
+         'winter2': 'Long driveways take more passes to keep open in a heavy storm, so seasonal Seekonk customers get repeat visits rather than one push at '
+                    'the end.',
+         'notes_h': 'Good to know in Seekonk',
+         'notes': ['<b>Long driveways:</b> priced by size, with crack filling quoted separately',
+                   '<b>Heavy storms:</b> seasonal plans include repeat passes',
+                   '<b>Walkways:</b> hand shoveling available with plowing'],
+         'faqs': [('How do you price sealcoating for a long Seekonk driveway?',
+                   'Price depends on the size and condition of the driveway and how much crack filling or patching it needs. We measure it at a free '
+                   'estimate and give you a clear price. Call (508) 685-5658.'),
+                  ('Do you plow Route 6 retail lots in Seekonk?',
+                   'Yes. We plow, salt and clear entrances and sidewalks for commercial lots on Route 6 and Route 114A, on seasonal contracts or per-push '
+                   'pricing.'),
+                  ('Will you come back during a long storm for my long driveway?',
+                   'Yes. Seasonal customers get repeat passes in long or heavy storms so the driveway never gets too deep to plow, plus a cleanup pass when '
+                   'it ends.'),
+                  ('Can you shovel walkways and steps in Seekonk too?',
+                   'Yes. Walkway, step and stair shoveling and salting are available along with driveway plowing.')]},
+    'rehoboth': {'title': 'Driveway Sealcoating & Snow Plowing Rehoboth, MA | Anchor',
+         'desc': 'Sealcoating and crack filling for long rural Rehoboth driveways, plus 24/7 plowing with follow-up passes for drifting snow. Call (508) '
+                 '685-5658.',
+         'seal_h2': 'Sealcoating & Crack Filling for Rural Rehoboth Driveways',
+         'homes2': 'Open, sunny driveways fade fastest, and edges along lawns and fields crumble as water gets underneath. We fill and patch the edges first '
+                   'so the sealer has solid pavement to protect.',
+         'seal_list': [('Long country driveways', 'full-length crack filling before sealing'),
+                       ('Sunny, open pavement', 'sealed to block the UV that fades and dries it'),
+                       ('Crumbling edges', 'patched where lawn and field water gets under'),
+                       ('Farm stands & small lots', 'sealcoating and simple line striping')],
+         'snow_h2': 'Rural Snow Plowing in Rehoboth',
+         'winter2': 'Long, open driveways also refreeze after a storm, so salting and ice melt are worth adding where your driveway meets the road or climbs '
+                    'a slope.',
+         'notes_h': 'Good to know in Rehoboth',
+         'notes': ['<b>Drifting snow:</b> follow-up passes are planned into Rehoboth routes',
+                   '<b>Equipment traffic:</b> tell us if trucks or tractors use the driveway',
+                   '<b>Edges:</b> crumbling edges are patched before sealing'],
+         'faqs': [('Do you plow long rural driveways in Rehoboth?',
+                   'Yes. Long driveways are a big part of our Rehoboth route. Because open fields cause drifting, we plan to come back for follow-up passes '
+                   'after the first push.'),
+                  ('Can sealcoating help a Rehoboth driveway that carries farm equipment?',
+                   'Sealcoating protects the surface from water, sun and fuel spills, but heavy equipment can still crack weak spots. We fill cracks and '
+                   "patch damaged sections first, and we'll tell you honestly if a section needs more than sealing."),
+                  ('Do you salt rural driveways after plowing?',
+                   'Yes. Salting and ice melt are available after plowing, which helps most where a driveway meets the road or runs up a slope.'),
+                  ('Do you serve all of Rehoboth?',
+                   'Yes. We cover Rehoboth along Route 44, Route 118 and the back roads in between, for both sealcoating and snow removal.')]},
+    'norton': {'title': 'Sealcoating & Snow Removal Norton, MA | Anchor',
+         'desc': 'Sealcoating for shaded, damp Norton driveways and 24/7 snow plowing with salting and ice-melt treatment. Free estimates: (508) 685-5658.',
+         'seal_h2': 'Sealcoating Shaded Driveways in Norton',
+         'homes2': 'Shaded driveways also collect leaves, pine needles and moss, which hold water against the asphalt. We clean all of that off and let the '
+                   'surface dry before any crack filler or sealer goes down.',
+         'seal_list': [('Wooded, shaded driveways', 'cleaned of leaves and moss so sealer bonds'),
+                       ('Damp, cracking asphalt', 'cracks filled to keep moisture out of the base'),
+                       ('Root-heaved sections', "assessed and patched where they've broken up"),
+                       ('I-495 area businesses', 'lot sealcoating and line striping')],
+         'snow_h2': 'Snow Plowing & Ice Control in Norton',
+         'winter2': 'A driveway that never sees sun can stay icy for days, so for those properties we recommend adding ice control to a seasonal plan rather '
+                    'than calling after the fact.',
+         'notes_h': 'Good to know in Norton',
+         'notes': ['<b>Shade:</b> shaded driveways stay icy longer, so add salting',
+                   '<b>Leaves &amp; moss:</b> cleared before any sealcoating',
+                   '<b>Tree roots:</b> heaved sections are patched, not just sealed over'],
+         'faqs': [('Why does my shaded Norton driveway crack faster?',
+                   'Shade keeps asphalt damp, and leaves and moss hold water against it. That moisture gets into small cracks and widens them as it freezes. '
+                   'Filling cracks and sealcoating keeps the water out.'),
+                  ('Do you salt shaded driveways in Norton after plowing?',
+                   'Yes. Shaded driveways hold ice longer, so we offer salting and ice melt after plowing, and recommend adding it to a seasonal plan for '
+                   "driveways that don't get much sun."),
+                  ('Can you sealcoat over tree-root bumps?',
+                   "Sealer won't fix heaved or broken pavement. We assess root damage at the estimate and patch sections that have broken up before sealing "
+                   'the rest.'),
+                  ('Do you plow businesses near I-495 in Norton?',
+                   'Yes. We plow, salt and clear entrances for commercial lots across Norton, on seasonal contracts or per-push pricing.')]},
+    'mansfield': {'title': 'Sealcoating & Snow Plowing Mansfield, MA | Anchor',
+         'desc': 'Mansfield driveway sealcoating and crack filling, plus early-morning commercial snow plowing near I-95 and I-495. Call (508) 685-5658.',
+         'seal_h2': 'Driveway & Commercial Lot Sealcoating in Mansfield',
+         'homes2': 'For commercial and industrial lots near I-95 and I-495, we schedule sealcoating and striping in sections so part of the lot stays open '
+                   'while the rest cures.',
+         'seal_list': [('Downtown homes', 'older driveways crack-filled and patched first'),
+                       ('Newer neighborhoods', 'first sealcoat to protect young asphalt'),
+                       ('Commercial & industrial lots', 'sealed in sections to keep the lot open'),
+                       ('Line striping', 'stalls, handicap spaces and arrows repainted')],
+         'snow_h2': 'Early-Morning Snow Removal in Mansfield',
+         'winter2': 'Commuters need their driveways open early too, so residential customers on a seasonal plan are cleared without having to call, and can '
+                    'add walkway shoveling and salting.',
+         'notes_h': 'Good to know in Mansfield',
+         'notes': ['<b>Business lots:</b> sealcoating can be done in sections',
+                   '<b>Early starts:</b> commercial stops are cleared before the workday',
+                   '<b>Commuters:</b> seasonal plans clear your driveway without a call'],
+         'faqs': [('Can you sealcoat my Mansfield business lot without closing it?',
+                   "Usually, yes. We can sealcoat and stripe a commercial lot in sections so part of it stays open while the rest cures. We'll plan the "
+                   'phasing with you at the estimate.'),
+                  ('Will my Mansfield lot be plowed before employees arrive?',
+                   "That's how we plan commercial routes in Mansfield: lots, entrances and sidewalks cleared early, then re-checked and salted during long "
+                   'storms.'),
+                  ('Does a newer Mansfield driveway need sealcoating?',
+                   'New asphalt should cure for a while before the first coat. After that, sealing every 2 to 3 years keeps it from drying out and cracking. '
+                   "Ask at your estimate and we'll tell you if it's ready."),
+                  ('Do you clear walkways for Mansfield homes?', 'Yes. Walkway, step and stair shoveling and salting can be added to residential plowing.')]},
+    'plainville': {'title': 'Sealcoating & Snow Plowing Plainville, MA | Anchor',
+         'desc': 'Timely sealcoating and crack filling for Plainville driveways, plus 24/7 plowing and salting for Route 1 lots and homes. Call (508) '
+                 '685-5658.',
+         'seal_h2': 'Sealcoating Plainville Driveways at the Right Time',
+         'homes2': "The warning signs are easy to spot: gray, faded asphalt, hairline cracks, and loose stones on the surface. If you're seeing them, a "
+                   'crack fill and sealcoat now costs far less than patching later.',
+         'seal_list': [('Faded, gray driveways', 'sealed back to a deep black finish'),
+                       ('Hairline cracks', 'filled before they turn into potholes'),
+                       ('Loose surface stones', 'sealed to lock the surface back down'),
+                       ('Route 1 business lots', 'sealcoating and restriping')],
+         'snow_h2': 'Snow Plowing & Salting in Plainville',
+         'winter2': 'For homes, we clear driveways and the plow pile at the end, and can add walkway shoveling so the path to your door is clear too.',
+         'notes_h': 'Good to know in Plainville',
+         'notes': ['<b>Timing:</b> seal at the first signs of fading and hairline cracks',
+                   '<b>Commercial lots:</b> salted after every plow',
+                   '<b>Homes:</b> plow-pile cleanup and walkway shoveling available'],
+         'faqs': [('How do I know my Plainville driveway is ready for sealcoating?',
+                   "Faded gray color, hairline cracks and loose stones on the surface are the usual signs. If you see them, it's a good time to crack-fill "
+                   'and seal before the damage spreads.'),
+                  ('Do you salt Route 1 parking lots in Plainville?',
+                   'Yes. Commercial lots on our Plainville route are salted after plowing, and re-checked during long storms.'),
+                  ('Can you shovel my walkway as well as plow the driveway?',
+                   'Yes. Walkway, step and stair shoveling and salting can be added to driveway plowing in Plainville.'),
+                  ('Do you cover the neighborhoods near I-495 in Plainville?',
+                   'Yes. We serve all of Plainville, along Route 1 and Route 106 and the neighborhoods off I-495.')]},
+    'foxborough': {'title': 'Sealcoating & Snow Removal Foxborough, MA | Anchor',
+         'desc': 'Sealcoating for Foxborough driveways near the common and on newer properties, plus 24/7 plowing for heavy, wet snow. Free estimates: (508) '
+                 '685-5658.',
+         'seal_h2': 'Driveway Sealcoating in Foxborough',
+         'homes2': 'On older properties near the common, we take extra care with edges along granite curbs, walkways and brick, so the sealer goes where it '
+                   'should and nowhere else.',
+         'seal_list': [('Historic homes near the common', 'careful edging along curbs and walks'),
+                       ('Large newer properties', 'big driveways sealed in a single visit'),
+                       ('High-traffic driveways', 'worn tire paths patched before sealing'),
+                       ('Route 1 businesses', 'lot sealcoating and line striping')],
+         'snow_h2': 'Snow Plowing for Heavy, Wet Foxborough Storms',
+         'winter2': 'Heavy snow is hard on backs and snowblowers, so many Foxborough homeowners add walkway and step shoveling to their plan and skip the '
+                    'shovel entirely.',
+         'notes_h': 'Good to know in Foxborough',
+         'notes': ['<b>Wet snow:</b> plowed early, before it packs down and freezes',
+                   '<b>Historic properties:</b> careful edging along granite and brick',
+                   '<b>Walkways:</b> shoveling add-on for steps and paths'],
+         'faqs': [('Do you sealcoat driveways at historic homes near Foxborough common?',
+                   'Yes. We hand-edge carefully along granite curbs, brick and walkways so sealer stays on the asphalt.'),
+                  ('How do you handle heavy, wet snow in Foxborough?',
+                   "We plow early, before wet snow packs down and freezes into ice, then return for cleanup passes and salting so driveways and lots don't "
+                   'ice over.'),
+                  ('Do you plow businesses along Route 1 in Foxborough?',
+                   'Yes. We plow, salt and clear entrances and sidewalks for Foxborough commercial lots, on seasonal contracts or per-push pricing.'),
+                  ('Can you shovel steps and walkways in Foxborough?',
+                   'Yes. Walkway, step and stair shoveling and salting are available with residential plowing.')]},
+    'wrentham': {'title': 'Sealcoating & Snow Plowing Wrentham, MA | Anchor',
+         'desc': 'Sealcoating and crack filling for long Wrentham driveways, plus 24/7 truck plowing and hand shoveling near Route 1 and I-495. Call (508) '
+                 '685-5658.',
+         'seal_h2': 'Protecting Larger Driveways in Wrentham',
+         'homes2': 'On a long driveway, the cost of repaving adds up fast. Keeping it crack-filled and sealed every few years is the cheapest way to make '
+                   'the asphalt you have last.',
+         'seal_list': [('Long driveways', 'regular sealing to delay costly repaving'),
+                       ('Homes near Lake Pearl', 'edges sealed where water runs off lawns'),
+                       ('Cracked sections', 'hot-pour crack filling before every coat'),
+                       ('Commercial lots near I-495', 'sealcoating and line striping')],
+         'snow_h2': 'Truck Plowing & Hand Shoveling in Wrentham',
+         'winter2': 'On a seasonal plan, long driveways get repeat passes in heavy storms so they never get too deep to clear, plus salting where they slope '
+                    'toward the road.',
+         'notes_h': 'Good to know in Wrentham',
+         'notes': ['<b>Long driveways:</b> sealing every few years beats repaving',
+                   '<b>Storms:</b> repeat passes on seasonal plans',
+                   '<b>Walkways:</b> hand shoveling on request'],
+         'faqs': [('Is sealcoating worth it for a long Wrentham driveway?',
+                   'Usually, yes. Sealcoating and crack filling cost a fraction of repaving, and on a long driveway that difference is large. Keeping it '
+                   'sealed every 2 to 3 years helps the existing asphalt last much longer.'),
+                  ('Do you shovel walkways in Wrentham as well as plow?',
+                   'Yes. Driveways are plowed by truck, and walkways, steps and stairs can be shoveled by hand and salted on request.'),
+                  ('Do you plow commercial properties near I-495 in Wrentham?',
+                   'Yes. We plow, salt and clear entrances for Wrentham commercial lots, on seasonal contracts or per-push pricing.'),
+                  ('Do you serve the Lake Pearl area?',
+                   'Yes. We cover all of Wrentham, including the neighborhoods around Lake Pearl and along Route 1 and Route 1A.')]},
+    'taunton': {'title': 'Sealcoating & Snow Removal Taunton, MA | Anchor',
+         'desc': 'Crack filling, patching and sealcoating for older Taunton driveways and lots, plus fast 24/7 commercial snow removal. Free estimates: '
+                 '(508) 685-5658.',
+         'seal_h2': 'Patching, Crack Filling & Sealcoating in Taunton',
+         'homes2': "We'll tell you straight whether a Taunton driveway is a good candidate for sealcoating or has broken up too far. Sealer protects good "
+                   "asphalt; it can't hold together pavement that's already failing.",
+         'seal_list': [('Older city driveways', 'patched and crack-filled before sealing'),
+                       ('Newer neighborhoods', 'sealed early to keep them looking new'),
+                       ('Route 44 & Route 140 lots', 'sealcoating and fresh striping'),
+                       ('Honest assessments', "we'll say if repair beats sealing")],
+         'snow_h2': 'Commercial Snow Removal in Taunton',
+         'winter2': 'For businesses, we clear drive lanes and entrances first so traffic can move, then push back the spaces and salt, with repeat visits '
+                    'through long storms.',
+         'notes_h': 'Good to know in Taunton',
+         'notes': ['<b>Older asphalt:</b> usually needs patching before sealing',
+                   '<b>Business lots:</b> lanes and entrances cleared first',
+                   "<b>Straight answers:</b> we'll tell you if sealing won't help"],
+         'faqs': [('Can you sealcoat an old, cracked driveway in Taunton?',
+                   "Often, yes, after the cracks are filled and broken sections patched. If a driveway has failed too far for sealing to help, we'll tell "
+                   'you at the free estimate.'),
+                  ('How do you plow a busy Taunton commercial lot?',
+                   'We clear drive lanes and entrances first so traffic can move, then clear spaces and sidewalks, salt, and come back during long storms.'),
+                  ('Do you offer per-storm snow removal in Taunton?',
+                   'Yes. Seasonal plans clear you automatically, or call or text (508) 685-5658 for one-time plowing, shoveling or salting.'),
+                  ('Do you stripe parking lots in Taunton?',
+                   'Yes. After sealcoating we repaint stalls, handicap spaces, arrows and curb markings for commercial lots.')]},
+    'pawtucket': {'title': 'Sealcoating & Snow Removal Pawtucket, RI | Anchor',
+         'desc': 'Careful sealcoating for tight Pawtucket city driveways and shared lots, plus 24/7 plowing and hand shoveling. Free estimates: (508) '
+                 '685-5658.',
+         'seal_h2': 'Sealcoating Tight City Driveways in Pawtucket',
+         'homes2': "When a driveway runs right along a house, a fence or a neighbor's property, we hand-edge the borders and keep sealer off siding, walls "
+                   'and walkways.',
+         'seal_list': [('Narrow city driveways', 'hand-edged along houses and fences'),
+                       ('Shared driveways', 'sealed in one job, with all owners agreed'),
+                       ('Multifamily lots', 'sealcoating plus fresh stall striping'),
+                       ('Business lots near I-95', 'sealcoating and line striping')],
+         'snow_h2': 'Snow Plowing & Shoveling in Pawtucket',
+         'winter2': "Where there's nowhere to push snow, we plan where it goes before the season starts, so the driveway is clear without burying cars, "
+                    'walks or the street.',
+         'notes_h': 'Good to know in Pawtucket',
+         'notes': ['<b>Tight spaces:</b> careful plowing plus hand shoveling',
+                   '<b>Shared driveways:</b> one estimate covers the whole driveway',
+                   '<b>Close by:</b> just over the line from our Attleboro base'],
+         'faqs': [("Do you work in Pawtucket even though you're based in Massachusetts?",
+                   "Yes. Pawtucket is just over the line from our Attleboro base, and it's a regular part of our sealcoating and snow routes."),
+                  ('Can you sealcoat a shared driveway in Pawtucket?',
+                   'Yes. We can seal a shared driveway in one job. Everyone who uses it should agree on the timing, since it has to stay closed for about 24 '
+                   'to 48 hours while it cures.'),
+                  ('Where does the snow go on a small Pawtucket driveway?',
+                   'We plan that before the season: where snow can be piled, what needs to be hand-shoveled, and what we have to avoid, like cars, walkways '
+                   'and the street.'),
+                  ('Do you plow multifamily and commercial lots in Pawtucket?',
+                   'Yes. We plow, salt and shovel entrances and walkways for multifamily and commercial properties, on seasonal plans or per storm.')]},
+    'cumberland': {'title': 'Sealcoating & Snow Plowing Cumberland, RI | Anchor',
+         'desc': 'Crack filling and sealcoating for hillside Cumberland driveways, plus 24/7 plowing with salting for sloped drives. Call (508) 685-5658.',
+         'seal_h2': 'Sealcoating Hillside Driveways in Cumberland',
+         'homes2': 'On a slope, water follows every crack downhill. We fill cracks from top to bottom and patch washed-out edges first, so runoff stays on '
+                   'top of the asphalt instead of under it.',
+         'seal_list': [('Sloped driveways', 'cracks filled top to bottom before sealing'),
+                       ('Washed-out edges', 'patched where runoff has undercut them'),
+                       ('Diamond Hill & Arnold Mills', 'hillside and rural driveways'),
+                       ('Valley Falls lots', 'commercial sealcoating and striping')],
+         'snow_h2': 'Snow Plowing & Salting for Sloped Cumberland Driveways',
+         'winter2': 'On a hill, the bottom of the driveway is where cars lose grip, so we pay extra attention to clearing and salting the stretch where it '
+                    'meets the road.',
+         'notes_h': 'Good to know in Cumberland',
+         'notes': ['<b>Slopes:</b> salting is strongly recommended with plowing',
+                   '<b>Runoff:</b> washed-out edges get patched before sealing',
+                   '<b>Nearby:</b> just across the line from North Attleborough'],
+         'faqs': [('Do you plow steep driveways in Cumberland?',
+                   'Yes. We plow sloped driveways and pair them with salting or ice melt, especially near the bottom where the driveway meets the road.'),
+                  ('Why do Cumberland hillside driveways crack along the edges?',
+                   'Runoff from the slope washes under the edges and into cracks, then freezes and widens them. Patching the edges and filling cracks before '
+                   'sealcoating keeps that water out of the base.'),
+                  ('Do you serve Diamond Hill, Valley Falls and Arnold Mills?',
+                   'Yes. We cover Cumberland along Route 114 and Route 120, including Diamond Hill, Valley Falls, Cumberland Hill and Arnold Mills.'),
+                  ('Do you plow commercial lots in Cumberland?',
+                   'Yes. We plow, salt and clear entrances for Cumberland businesses, on seasonal contracts or per-push pricing.')]},
+}
+for _t in TOWNS:
+    _t.update(TOWN_EXTRA[_t['slug']])
+
 BY_SLUG = {t["slug"]: t for t in TOWNS}
 
 def esc(s): return html.escape(s, quote=True)
@@ -130,7 +457,7 @@ def head(title, desc, url, extra_schema):
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul id="menu">
-      <li><a href="/#snow">Snow Removal</a></li>
+      <li><a href="/snow-removal/">Snow Removal</a></li>
       <li><a href="/sealcoating/">Asphalt</a></li>
       <li><a href="/areas/">Areas</a></li>
       <li><a href="/#faq">FAQ</a></li>
@@ -149,7 +476,7 @@ def footer():
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Anchor Sealcoating · Attleboro, MA · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span>
-    <span><b class="trust-foot">✓ Fully Insured &amp; Licensed</b> · Sealcoating · Crack Filling · Patching · Line Striping · 24/7 Snow Removal</span>
+    <span><b class="trust-foot">✓ Fully Insured &amp; Licensed</b> · <a href="/sealcoating/">Sealcoating</a> · Crack Filling · Patching · Line Striping · <a href="/snow-removal/">24/7 Snow Removal</a></span>
     <nav class="footer-towns" aria-label="Towns we serve">{links}</nav>
   </div>
 </footer>
@@ -178,25 +505,13 @@ def footer():
 '''
 
 def faqs(t):
-    n, p = t["name"], place(t)
-    return [
-        (f"Do you plow driveways in {n}?",
-         f"Yes. Anchor Sealcoating handles snow removal for residential driveways and commercial lots in {p}, 24/7 during storms, including plowing, salting and ice control. Choose a seasonal snow management plan so you're cleared automatically every storm, or call {PHONE_DISPLAY} for one-time service."),
-        (f"How much does driveway sealcoating cost in {n}?",
-         f"It depends on the size and condition of your driveway or lot and how much crack filling or patching it needs. Call {PHONE_DISPLAY} for a free, no-obligation estimate in {n}."),
-        (f"When is the best time to sealcoat in {n}?",
-         "Sealer needs warm, dry weather to cure, so we sealcoat from late spring through early fall. Most driveways do best with a fresh coat every 2 to 3 years."),
-        (f"Are you insured and licensed to work in {n}?",
-         f"Yes. Anchor Sealcoating is fully insured and licensed for sealcoating, asphalt work and snow plowing in {p}. Ask for proof of insurance when you call."),
-        (f"Do you work on commercial parking lots in {n}?",
-         f"Yes. We sealcoat, crack-fill, patch and stripe commercial lots in {n}, and plow and salt them in winter."),
-    ]
+    return t["faqs"]
 
 def town_page(t):
     n, p = t["name"], place(t)
     url = f"{SITE}/areas/{t['slug']}/"
-    title = f"Sealcoating & Snow Removal {p} | Anchor"
-    desc = f"Sealcoating, crack filling and line striping, plus 24/7 snow removal, salting and ice control in {p}. Free estimates: {PHONE_DISPLAY}."
+    title = t["title"]
+    desc = t["desc"]
     fq = faqs(t)
     schema = [
         {"@context": "https://schema.org", "@type": "Service",
@@ -215,6 +530,8 @@ def town_page(t):
     schema_html = "\n".join(f'<script type="application/ld+json">\n{json.dumps(s, indent=1)}\n</script>' for s in schema)
     nearby = "".join(f'<li><a href="/areas/{s}/">{esc(place(BY_SLUG[s]))}</a></li>' for s in t["nearby"])
     faq_html = "\n".join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in fq)
+    seal_li = "\n".join(f'          <li><b>{esc(b)}</b>: {esc(r)}</li>' for b, r in t["seal_list"])
+    notes_li = "\n".join(f'          <li>{x}</li>' for x in t["notes"])  # notes contain trusted <b> markup
     return head(title, desc, url, schema_html) + f'''
 <main id="top">
   <section class="hero page-hero">
@@ -242,17 +559,15 @@ def town_page(t):
     <div class="wrap two-col">
       <div>
         <span class="eyebrow">Spring – Fall</span>
-        <h2>Driveway &amp; Parking Lot Sealcoating in {esc(n)}</h2>
+        <h2>{esc(t["seal_h2"])}</h2>
         <p class="body-text">{esc(t["homes"])}</p>
-        <p class="body-text">Every job starts with cleaning and edging, then oil-spot treatment and hot-pour crack filling where it's needed, then sealer applied in even coats for full coverage.</p>
+        <p class="body-text">{esc(t["homes2"])}</p>
+        <p class="body-text"><a href="/sealcoating/#process">See our sealcoating process and before-and-after photos →</a></p>
       </div>
       <div class="town-card">
-        <h3>Sealcoating services in {esc(n)}</h3>
+        <h3>What we do most in {esc(n)}</h3>
         <ul class="check-list">
-          <li><b>Driveway sealcoating</b>: a deep black finish that blocks sun, water, salt and oil</li>
-          <li><b>Crack filling</b>: keeps water out of the base so cracks don't spread</li>
-          <li><b>Patching &amp; repair</b>: potholes and broken sections fixed before sealing</li>
-          <li><b>Line striping</b>: parking stalls, handicap spaces and arrows for commercial lots</li>
+{seal_li}
         </ul>
       </div>
     </div>
@@ -262,27 +577,16 @@ def town_page(t):
     <div class="wrap two-col">
       <div>
         <span class="badge-247">24/7 Storm Response</span>
-        <h2>24/7 Snow Removal &amp; Ice Control in {esc(n)}</h2>
+        <h2>{esc(t["snow_h2"])}</h2>
         <p class="body-text light">{esc(t["winter"])}</p>
-        <p class="body-text light">We plow commercial parking lots and residential driveways, on seasonal plans or one-time calls.</p>
+        <p class="body-text light">{esc(t["winter2"])}</p>
+        <p class="body-text light"><a href="/snow-removal/" style="color:#7cc6ff">Seasonal plans, one-time service and how our storm service works →</a></p>
       </div>
       <div class="snow-grid one">
         <article class="snow-card"><div class="body">
-          <h3>Residential</h3>
+          <h3>{esc(t["notes_h"])}</h3>
           <ul>
-            <li>Driveway plowing, day or night</li>
-            <li>Walkway, step and stair shoveling</li>
-            <li>Salting, ice melt and end-of-driveway cleanup</li>
-            <li>Seasonal plans or one-time storms</li>
-          </ul>
-        </div></article>
-        <article class="snow-card"><div class="body">
-          <h3>Commercial</h3>
-          <ul>
-            <li>Parking lot plowing before you open</li>
-            <li>Salting, sanding and ice control</li>
-            <li>Sidewalk and entrance clearing</li>
-            <li>Seasonal snow management contracts or per-push pricing</li>
+{notes_li}
           </ul>
         </div></article>
       </div>
@@ -512,7 +816,7 @@ def asphalt_page():
           <li><b>Restores</b> a rich, like-new black finish</li>
           <li><b>Costs far less</b> than repaving down the road</li>
         </ul>
-        <p class="body-text" style="margin-top:1rem">In winter, we keep that pavement clear too. <a href="/#snow">See snow removal →</a></p>
+        <p class="body-text" style="margin-top:1rem">In winter, we keep that pavement clear too. <a href="/snow-removal/">See snow removal →</a></p>
       </div>
     </div>
   </section>
@@ -521,8 +825,134 @@ def asphalt_page():
     body += call_section("Call for a free sealcoating estimate", "One quick call gets you a straight answer and a price for your driveway or parking lot.")
     return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
 
+def snow_page():
+    url = f"{SITE}/snow-removal/"
+    title = "Snow Plowing & Snow Removal Attleboro, MA | Anchor"
+    desc = "24/7 snow plowing, shoveling, salting and ice control for driveways and parking lots in Attleboro and nearby towns. Seasonal plans or one-time service."
+    faq_items = [
+        ("What's the difference between a seasonal plan and per-storm service?",
+         f"A seasonal plan puts your property on our route for the whole winter, so you're cleared automatically every storm without calling. Per-storm (one-time) service is for when you only need help occasionally: call or text {PHONE_DISPLAY} during or after a storm and we schedule you as soon as our route allows."),
+        ("How much snow has to fall before you plow?",
+         "You decide. When you sign up, we agree on how much snow should be on the ground before we start and whether you want salting or ice control afterward. Then we watch the forecast and come out on that plan, day or night."),
+        ("Do you come back during long storms?",
+         "Yes. In long or heavy storms we make repeat passes so snow doesn't pile up past what a plow can handle, then a cleanup pass when it ends, followed by salting or ice control if it's part of your plan."),
+        ("Do you shovel walkways and steps too?",
+         "Yes. Walkway, front-step and stair shoveling is available for homes, and sidewalk and entrance clearing for businesses, along with salting and ice melt so they stay safe as snow melts and refreezes."),
+        ("Will my business lot be clear before we open?",
+         "That's the goal for every commercial stop. We plan commercial routes around opening times, clear lots, entrances and sidewalks first, and come back to salt and re-check during long storms."),
+        ("Can I still sign up after winter has started?",
+         f"Often, yes. Seasonal spots are limited and fill up as winter goes on, so call {PHONE_DISPLAY} or sign up online and we'll check whether there's room on the route for your street or lot."),
+    ]
+    faq_html, faq_schema = faq_block(faq_items)
+    schema = schema_tags(service_schema("Snow Plowing & Snow Removal",
+        ["Snow Plowing", "Snow Removal", "Snow Management", "Salting", "Ice Control", "Walkway Shoveling"], url, "Snow Removal") + [faq_schema])
+    plans = tiles([
+        ("Seasonal Snow Management", "Cleared automatically every storm, all winter, on a plan made for your property. Salting and ice control included or added on. Best for most homes and businesses."),
+        ("One-Time Storm Service", "Call or text during or after any storm for plowing, shoveling or salting. Scheduled as soon as our route allows, with no commitment for the season."),
+        ("Salting & Ice Control", "Salt, sand and ice melt for lots, entrances, walkways and steps, after plowing or on its own when a storm leaves ice instead of snow."),
+        ("Shoveling & Walkways", "Hand shoveling and snow blowing for walkways, steps, stairs, sidewalks and building entrances that a truck can't reach."),
+    ])
+    how = steps([
+        ("Walk the Property", "We note curbs, islands, drainage and where snow can be piled, and agree on when service starts."),
+        ("Watch the Forecast", "We track every storm ahead of time so trucks and crews are ready before the snow starts."),
+        ("Plow & Shovel", "We clear on your plan, day or night, and come back during long storms to keep up."),
+        ("Salt & Clean Up", "Cleanup passes, salting and ice control so everything stays safe as it melts and refreezes."),
+    ])
+    body = page_hero("Snow Removal", "24/7 Storm Response · Homes & Businesses", "Snow Plowing & Snow Removal", "in Attleboro, MA & Nearby Towns",
+        "Driveways, parking lots, walkways and entrances cleared day or night, then salted and treated so they stay safe. Seasonal plans that clear you automatically every storm, or one-time service when you need it.",
+        [("Sign Up Online", "/#signup"), ("Plans", "#plans")])
+    body += f"""
+
+  <section id="residential-commercial" class="snow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="badge-247">Residential &amp; Commercial</span>
+        <h2>Snow Removal for Homes and Businesses</h2>
+        <p>A home needs a clear driveway and safe steps before work. A business needs an open lot before the first customer. We plan each route around both.</p>
+      </div>
+      <div class="snow-grid">
+        <article class="snow-card">
+          <img src="/images/residential-driveway-snow-plowing-attleboro-ma.webp" alt="Plow truck pushing snow during driveway snow removal" width="1000" height="600" loading="lazy" decoding="async">
+          <div class="body">
+          <h3>Residential Snow Plowing</h3>
+          <p class="sub">Driveways · Walkways · Steps · Mailbox access</p>
+          <ul>
+            <li>Driveway plowing at any hour, nights and weekends included</li>
+            <li>Walkway, front-step and stair shoveling</li>
+            <li>Salt and ice melt where you need traction</li>
+            <li>End-of-driveway plow-pile cleanup after the town plow passes</li>
+            <li>Cleared automatically on a seasonal plan, or call for one storm</li>
+          </ul>
+          </div>
+        </article>
+        <article class="snow-card">
+          <img src="/images/commercial-snow-plowing-attleboro-ma.webp" alt="Pickup truck with a red plow clearing snow outside a commercial building" width="1000" height="600" loading="lazy" decoding="async">
+          <div class="body">
+          <h3>Commercial Snow Removal</h3>
+          <p class="sub">Parking lots · Entrances · Sidewalks · Access roads</p>
+          <ul>
+            <li>Parking lot and access-road plowing, timed around your opening</li>
+            <li>Sidewalk and entrance shoveling and snow blowing</li>
+            <li>Salting and sanding for lots, entrances and walkways</li>
+            <li>Repeat passes and ice control through long storms</li>
+            <li>Seasonal snow management contracts or per-push pricing</li>
+          </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>From the First Flake to the Last Refreeze</h2>
+        <p>A plan made before the storm means no frantic 3 AM phone calls. You wake up to a cleared driveway or an open lot.</p>
+      </div>
+      <div class="steps">{how}</div>
+    </div>
+  </section>
+
+  <section id="plans" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Plans</span>
+        <h2>Seasonal Snow Management or One-Time Plowing</h2>
+        <p>Choose what fits. Seasonal customers are on our route automatically; one-time customers can call or text any time.</p>
+      </div>
+      <div class="services-grid">{plans}
+      </div>
+      <p class="body-text" style="margin-top:1.4rem;text-align:center"><a href="/#signup">Reserve your spot online in about a minute →</a> or call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>Snow Plowing Questions</h2>
+{faq_html}
+      </div>
+      <div class="town-card">
+        <h3>Why sign up before the storm?</h3>
+        <ul class="check-list">
+          <li><b>Guaranteed spot</b> on our route, so you're not calling around mid-storm</li>
+          <li><b>We know your property</b> before snow hides the curbs and edges</li>
+          <li><b>Cleared automatically</b>, nights and weekends included</li>
+          <li><b>Upfront pricing</b>, with no surprise add-ons</li>
+        </ul>
+        <p class="body-text" style="margin-top:1rem">When the snow melts, we protect the pavement too. <a href="/sealcoating/">See sealcoating →</a></p>
+      </div>
+    </div>
+  </section>
+"""
+    body += towns_section("Snow Plowing Across Our Service Area")
+    body += call_section("Call 24/7 for snow removal", "Call to reserve a seasonal spot on our plow route, or call or text during a storm for one-time plowing, shoveling or salting.")
+    return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
+
 def sitemap():
-    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
+    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/snow-removal/", "0.9", False), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
     imgs = ["sealcoated-driveway-after.webp", "cracked-asphalt-before-sealcoating.webp", "commercial-snow-plowing-attleboro-ma.webp",
             "residential-driveway-snow-plowing-attleboro-ma.webp", "anchor-sealcoating-attleboro-ma.jpg"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -541,8 +971,8 @@ if __name__ == "__main__":
         os.makedirs(f"areas/{t['slug']}", exist_ok=True)
         open(f"areas/{t['slug']}/index.html", "w").write(town_page(t))
     open("areas/index.html", "w").write(areas_index())
-    for folder, fn in [("sealcoating", asphalt_page)]:
+    for folder, fn in [("sealcoating", asphalt_page), ("snow-removal", snow_page)]:
         os.makedirs(folder, exist_ok=True)
         open(f"{folder}/index.html", "w").write(fn())
     open("sitemap.xml", "w").write(sitemap())
-    print(f"Built {len(TOWNS)} town pages, areas/index.html and sitemap.xml")
+    print(f"Built {len(TOWNS)} town pages, areas/index.html, /sealcoating/, /snow-removal/ and sitemap.xml")
