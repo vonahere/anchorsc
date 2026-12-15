@@ -45,3 +45,9 @@ Each town has its own page, for example `https://anchoryourproperty.com/areas/se
 - A service-area section and an FAQ that mention each town naturally
 - Previews for links shared on Facebook or by text, a canonical URL, robots.txt and a sitemap
 - Works well on phones and loads fast, with a single file and no heavy images
+
+## Free estimate form (/estimate/)
+
+Built by `_build/generate_areas.py` (`estimate_page()`). Sends to Web3Forms (same key as the snow sign-up) and fires the
+GA event `estimate_request_submit`. Link with `?service=sealcoating|cracks|patching|striping|snow` to pre-check a service
+(handy for door hangers and yard signs, e.g. anchoryourproperty.com/estimate/?service=sealcoating).

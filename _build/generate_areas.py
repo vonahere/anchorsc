@@ -619,6 +619,7 @@ def town_page(t):
           <span><small>Tap to call</small>{PHONE_DISPLAY}</span>
         </a>
         <p class="trust-line">✓ Fully insured &amp; licensed &nbsp;·&nbsp; ✓ Free estimates</p>
+        <p class="est-link">Prefer not to call? <a href="/estimate/">Request a free estimate online →</a></p>
       </div>
     </div>
   </section>
@@ -704,6 +705,7 @@ def call_section(heading, text):
         f'          <span><small>Tap to call</small>{PHONE_DISPLAY}</span>\n'
         '        </a>\n'
         '        <p class="trust-line">✓ Fully insured &amp; licensed &nbsp;·&nbsp; ✓ Free estimates</p>\n'
+        '        <p class="est-link">Prefer not to call? <a href="/estimate/">Request a free estimate online →</a></p>\n'
         '      </div>\n    </div>\n  </section>')
 
 def page_hero(crumb, eyebrow, h1a, h1b, lead, buttons):
@@ -766,7 +768,7 @@ def asphalt_page():
     ])
     body = page_hero("Sealcoating", "Asphalt Care · Homes & Businesses", "Sealcoating, Crack Filling &", "Line Striping",
         "Protect your driveway or parking lot from sun, water, salt and freeze-thaw damage, and make it look new again, for a fraction of what repaving costs.",
-        [("Our process", "#process"), ("Before & after", "#before-after")])
+        [("Free estimate online", "/estimate/?service=sealcoating"), ("Our process", "#process")])
     body += f"""
 
   <section id="services">
@@ -949,8 +951,191 @@ def snow_page():
     body += call_section("Call 24/7 for snow removal", "Call to reserve a seasonal spot on our plow route, or call or text during a storm for one-time plowing, shoveling or salting.")
     return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
 
+ESTIMATE_JS = r'''
+<script>
+  // ===== Free estimate request form (sends to Web3Forms -> alex@anchoryourproperty.com) =====
+  (function () {
+    const WEB3FORMS_KEY = "476df239-a9a7-42c1-b3c2-2ba86d776dfb";
+    const form = document.getElementById("estimate-form");
+    if (!form) return;
+    const sizeSel = form.querySelector("#es-size");
+    const fields = form.querySelector(".es-fields");
+    // Pre-select a service from the link, e.g. /estimate/?service=snow
+    const pre = new URLSearchParams(location.search).get("service");
+    const preMap = { sealcoating: "Sealcoating", cracks: "Crack filling", patching: "Patching & repair", striping: "Line striping", snow: "Snow plowing" };
+    if (pre && preMap[pre]) { const box = form.querySelector(`input[name="services"][value="${preMap[pre]}"]`); if (box) box.checked = true; }
+
+    function err(key, on) { const e = form.querySelector(`.su-err[data-for="${key}"]`); if (e) e.classList.toggle("show", on); }
+    function need(el) { const ok = el.value.trim() !== ""; el.classList.toggle("invalid", !ok); return ok; }
+    function syncSizes() {
+      const type = (form.querySelector('input[name="property_type"]:checked') || {}).value;
+      sizeSel.querySelectorAll("optgroup").forEach(g => { g.hidden = !!type && g.dataset.type !== type; g.disabled = g.hidden; });
+      const opt = sizeSel.selectedOptions[0];
+      if (opt && opt.parentElement.tagName === "OPTGROUP" && opt.parentElement.disabled) sizeSel.value = "";
+    }
+    form.querySelectorAll('input[name="property_type"]').forEach(r => r.addEventListener("change", syncSizes));
+    function clearErr(e) { if (e.target.classList) e.target.classList.remove("invalid"); form.querySelectorAll(".su-err.show").forEach(x => x.classList.remove("show")); }
+    form.addEventListener("input", clearErr);
+    form.addEventListener("change", clearErr);
+
+    function valid() {
+      const services = form.querySelectorAll('input[name="services"]:checked').length > 0; err("services", !services);
+      const type = !!form.querySelector('input[name="property_type"]:checked'); err("property_type", !type);
+      const place = [form.address, form.town].map(need).every(Boolean);
+      const nameOk = need(form.name);
+      const phoneOk = form.phone.value.replace(/\D/g, "").length >= 10; form.phone.classList.toggle("invalid", !phoneOk);
+      const emailOk = !form.email.value || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value); form.email.classList.toggle("invalid", !emailOk);
+      const contact = place && nameOk && phoneOk && emailOk; err("contact", !contact);
+      const ok = services && type && contact;
+      if (!ok) { const bad = form.querySelector(".su-err.show"); if (bad) bad.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      return ok;
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!valid()) return;
+      if (form.botcheck.checked) return;
+      const btn = form.querySelector(".su-submit");
+      btn.disabled = true; btn.textContent = "Sending…";
+      const services = [...form.querySelectorAll('input[name="services"]:checked')].map(x => x.value).join(", ");
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `New estimate request: ${services} – ${form.name.value} (${form.town.value})`,
+        from_name: "Anchor Sealcoating website",
+        "Services": services,
+        "Property type": form.property_type.value,
+        "Address": form.address.value,
+        "Town": form.town.value,
+        "Size": form.size.value || "(not given)",
+        "Name": form.name.value,
+        "Phone": form.phone.value,
+        "Email": form.email.value || "(not given)",
+        "Best time to call": form.call_time.value,
+        "Notes": form.notes.value || "(none)",
+        "Page": location.href
+      };
+      if (form.email.value) payload.replyto = form.email.value;
+      let ok = false;
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload)
+        });
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && j.success !== false;
+      } catch (_) { ok = false; }
+      fields.hidden = true;
+      form.querySelector(ok ? ".su-done" : ".su-fail").hidden = false;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+      const data = { services: services, property_type: form.property_type.value, town: form.town.value, page_path: location.pathname };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: ok ? "estimate_request_submit" : "estimate_request_error" }, data));
+      if (typeof gtag === "function") gtag("event", ok ? "estimate_request_submit" : "estimate_request_error", data);
+    });
+  })();
+</script>
+'''
+
+def estimate_page():
+    url = f"{SITE}/estimate/"
+    title = "Free Sealcoating & Snow Plowing Estimate | Anchor"
+    desc = f"Request a free estimate for sealcoating, crack filling, patching, line striping or snow plowing in Attleboro and nearby towns. Or call {PHONE_DISPLAY}."
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Free Estimate", "item": url}]}
+    schema = schema_tags([crumbs])
+    towns = "".join(f"<option>{esc(t['name'] + (', RI' if t['st'] == 'RI' else ''))}</option>" for t in TOWNS) + "<option>Other nearby town</option>"
+    svc = ["Sealcoating", "Crack filling", "Patching & repair", "Line striping", "Snow plowing", "Not sure yet"]
+    svc_html = "".join(f'\n                <label><input type="checkbox" name="services" value="{esc(s)}"> {esc(s)}</label>' for s in svc)
+    body = page_hero("Free Estimate", "Free · No Obligation", "Get a Free", "Estimate",
+        "Tell us about your driveway or parking lot and we'll call you with a price. It takes about a minute, and there's no obligation.",
+        [])
+    body += f"""
+
+  <section class="signup" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Request an Estimate</span>
+        <h2>Tell Us About Your Property</h2>
+        <p>Fill this out and we'll call you, usually within one business day. In a hurry? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+      </div>
+
+      <form id="estimate-form" class="signup-card" novalidate>
+        <div class="es-fields">
+          <fieldset class="su-step">
+            <legend>What do you need?</legend>
+            <div class="su-checks es-services">{svc_html}
+            </div>
+            <p class="su-err" data-for="services">Choose at least one service.</p>
+          </fieldset>
+
+          <fieldset class="su-step">
+            <legend>What kind of property?</legend>
+            <div class="su-choices">
+              <label class="su-choice"><input type="radio" name="property_type" value="Home driveway" required><span class="su-ic" aria-hidden="true">🏠</span><b>Home driveway</b><small>Driveways and walkways</small></label>
+              <label class="su-choice"><input type="radio" name="property_type" value="Business parking lot"><span class="su-ic" aria-hidden="true">🏢</span><b>Business parking lot</b><small>Commercial lots and entrances</small></label>
+            </div>
+            <p class="su-err" data-for="property_type">Choose one.</p>
+          </fieldset>
+
+          <fieldset class="su-step">
+            <legend>Where and how big?</legend>
+            <div class="su-grid">
+              <div class="full"><label for="es-address">Street address</label><input id="es-address" name="address" autocomplete="street-address" required placeholder="123 Main St"></div>
+              <div><label for="es-town">Town</label>
+                <select id="es-town" name="town" required>
+                  <option value="">Choose your town</option>{towns}
+                </select>
+              </div>
+              <div><label for="es-size">Approximate size (optional)</label>
+                <select id="es-size" name="size">
+                  <option value="">Not sure</option>
+                  <optgroup label="Home driveway" data-type="Home driveway">
+                    <option>1-car driveway</option><option>2-car driveway</option><option>3+ car or long driveway</option>
+                  </optgroup>
+                  <optgroup label="Business parking lot" data-type="Business parking lot">
+                    <option>Small lot (under 20 spaces)</option><option>Medium lot (20–75 spaces)</option><option>Large lot (75+ spaces)</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="su-step">
+            <legend>How do we reach you?</legend>
+            <div class="su-grid">
+              <div><label for="es-name">Name</label><input id="es-name" name="name" autocomplete="name" required></div>
+              <div><label for="es-phone">Phone</label><input id="es-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(508) 555-0123"></div>
+              <div><label for="es-email">Email (optional)</label><input id="es-email" name="email" type="email" autocomplete="email"></div>
+              <div><label for="es-time">Best time to call</label>
+                <select id="es-time" name="call_time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+              </div>
+              <div class="full"><label for="es-notes">Anything else? (optional)</label><textarea id="es-notes" name="notes" rows="3" placeholder="Cracks, potholes, oil stains, when you'd like it done…"></textarea></div>
+            </div>
+            <p class="su-err" data-for="contact">Please fill in your address, town, name and a phone number we can call.</p>
+          </fieldset>
+
+          <input type="checkbox" name="botcheck" class="su-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="su-nav"><span class="su-fine" style="margin:0">We'll only use your info to contact you about your estimate.</span><button type="submit" class="btn btn-primary su-submit">Request My Free Estimate</button></div>
+        </div>
+
+        <div class="su-done" hidden>
+          <div class="su-check" aria-hidden="true">✓</div>
+          <h3>Thanks, we got it!</h3>
+          <p>We'll call you soon with your estimate. Need us sooner? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+        </div>
+        <div class="su-fail" hidden>
+          <h3>That didn't go through</h3>
+          <p>Sorry, something went wrong sending your request. Please call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> and we'll get you a price.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+"""
+    return (head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()).replace("</body>", ESTIMATE_JS + "</body>")
+
+
 def sitemap():
-    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/snow-removal/", "0.9", False), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
+    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/snow-removal/", "0.9", False), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False), (f"{SITE}/estimate/", "0.6", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
     imgs = ["sealcoated-driveway-after.webp", "cracked-asphalt-before-sealcoating.webp", "commercial-snow-plowing-attleboro-ma.webp",
             "residential-driveway-snow-plowing-attleboro-ma.webp", "anchor-sealcoating-attleboro-ma.jpg"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -969,7 +1154,7 @@ if __name__ == "__main__":
         os.makedirs(f"areas/{t['slug']}", exist_ok=True)
         open(f"areas/{t['slug']}/index.html", "w").write(town_page(t))
     open("areas/index.html", "w").write(areas_index())
-    for folder, fn in [("sealcoating", asphalt_page), ("snow-removal", snow_page)]:
+    for folder, fn in [("sealcoating", asphalt_page), ("snow-removal", snow_page), ("estimate", estimate_page)]:
         os.makedirs(folder, exist_ok=True)
         open(f"{folder}/index.html", "w").write(fn())
     open("sitemap.xml", "w").write(sitemap())
