@@ -119,20 +119,19 @@ TOWN_EXTRA = {
                        ('Attleborough Falls & Adamsdale', 'older village asphalt patched before sealing'),
                        ('Route 1 retail lots', 'crack filling, sealcoating and restriping')],
          'snow_h2': 'Commercial & Residential Snow Plowing in North Attleborough',
-         'winter2': "In the neighborhoods, we clear driveways and come back for the plow pile the town leaves at the end, so you're not stuck shoveling a "
-                    'wall of heavy snow.',
+         'winter2': 'In the neighborhoods, we plow driveways and shovel walkways and steps so you can get out of the house the morning after a storm.',
          'notes_h': 'Good to know in North Attleborough',
          'notes': ['<b>Road salt:</b> driveways near main roads usually need sealing more often',
                    '<b>Retail lots:</b> plowed before opening and re-checked in long storms',
-                   '<b>Plow piles:</b> end-of-driveway cleanup is part of residential service'],
+                   '<b>Homes:</b> driveway plowing with walkway shoveling and salting add-ons'],
          'faqs': [('How often should I sealcoat a North Attleborough driveway near a main road?',
                    'Most driveways do well with a coat every 2 to 3 years, but driveways that take a lot of road salt dry out faster and may need it on the '
                    "shorter end. We'll tell you honestly at the estimate whether yours is due."),
                   ('Do you plow retail and office lots on Route 1 in North Attleborough?',
                    'Yes. We plow, salt and clear entrances for commercial lots along Route 1, scheduled so lots are open before business hours, with '
                    'seasonal contracts or per-push pricing.'),
-                  ('Will you clear the snow the town plow leaves at the end of my driveway?',
-                   'Yes. End-of-driveway plow-pile cleanup is part of our residential snow service in North Attleborough.'),
+                  ('Can I add walkway shoveling to my North Attleborough driveway plan?',
+                   'Yes. Walkway and step shoveling and salting can be added to any residential snow plan in North Attleborough.'),
                   ('Do you work in Attleborough Falls and Adamsdale?',
                    'Yes. We serve all of North Attleborough, including Attleborough Falls, Adamsdale and the neighborhoods off Route 1 and Route 152.')]},
     'seekonk': {'title': 'Sealcoating & Snow Removal Seekonk, MA | Anchor',
@@ -254,11 +253,11 @@ TOWN_EXTRA = {
                        ('Loose surface stones', 'sealed to lock the surface back down'),
                        ('Route 1 business lots', 'sealcoating and restriping')],
          'snow_h2': 'Snow Plowing & Salting in Plainville',
-         'winter2': 'For homes, we clear driveways and the plow pile at the end, and can add walkway shoveling so the path to your door is clear too.',
+         'winter2': 'For homes, we plow driveways and can add walkway shoveling so the path to your door is clear too.',
          'notes_h': 'Good to know in Plainville',
          'notes': ['<b>Timing:</b> seal at the first signs of fading and hairline cracks',
                    '<b>Commercial lots:</b> salted after every plow',
-                   '<b>Homes:</b> plow-pile cleanup and walkway shoveling available'],
+                   '<b>Homes:</b> driveway plowing with walkway shoveling available'],
          'faqs': [('How do I know my Plainville driveway is ready for sealcoating?',
                    "Faded gray color, hairline cracks and loose stones on the surface are the usual signs. If you see them, it's a good time to crack-fill "
                    'and seal before the damage spreads.'),
@@ -880,7 +879,6 @@ def snow_page():
             <li>Driveway plowing at any hour, nights and weekends included</li>
             <li>Walkway, front-step and stair shoveling</li>
             <li>Salt and ice melt where you need traction</li>
-            <li>End-of-driveway plow-pile cleanup after the town plow passes</li>
             <li>Cleared automatically on a seasonal plan, or call for one storm</li>
           </ul>
           </div>
