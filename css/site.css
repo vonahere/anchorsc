@@ -309,3 +309,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .signup-card .su-choice{display:flex;flex-direction:column;margin:0}
 .su-choice b,.su-choice small{display:block}
 .signup-card [hidden]{display:none !important}
+/* Estimate page + "request online" links */
+.est-link{margin-top:1rem;font-size:1rem;opacity:.9}
+.est-link a{color:var(--line);font-weight:600}
+#estimate-form .su-step{margin-bottom:1.8rem}
+#estimate-form .su-step legend{font-size:1.2rem}
+.es-services{grid-template-columns:repeat(3,1fr)}
+#estimate-form .su-nav{flex-wrap:wrap}
+@media (max-width:860px){.es-services{grid-template-columns:1fr 1fr}}
