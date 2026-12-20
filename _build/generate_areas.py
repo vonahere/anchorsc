@@ -475,7 +475,7 @@ def footer():
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Anchor Sealcoating · Attleboro, MA · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></span>
-    <span><b class="trust-foot">✓ Fully Insured &amp; Licensed</b> · <a href="/sealcoating/">Sealcoating</a> · Crack Filling · Patching · Line Striping · <a href="/snow-removal/">24/7 Snow Removal</a></span>
+    <span><b class="trust-foot">✓ Fully Insured &amp; Licensed</b> · <a href="/sealcoating/">Sealcoating</a> · Crack Filling · Patching · Line Striping · <a href="/snow-removal/">24/7 Snow Removal</a> · <a href="/commercial-snow-removal/">Commercial Snow Removal</a></span>
     <nav class="footer-towns" aria-label="Towns we serve">{links}</nav>
   </div>
 </footer>
@@ -580,6 +580,7 @@ def town_page(t):
         <p class="body-text light">{esc(t["winter"])}</p>
         <p class="body-text light">{esc(t["winter2"])}</p>
         <p class="body-text light"><a href="/snow-removal/" style="color:#7cc6ff">Seasonal plans, one-time service and how our storm service works →</a></p>
+        <p class="body-text light"><a href="/commercial-snow-removal/" style="color:#7cc6ff">Commercial snow removal and parking lot plowing in {esc(n)} →</a></p>
       </div>
       <div class="snow-grid one">
         <article class="snow-card"><div class="body">
@@ -897,6 +898,7 @@ def snow_page():
             <li>Repeat passes and ice control through long storms</li>
             <li>Seasonal snow management contracts or per-push pricing</li>
           </ul>
+          <p class="more-link" style="margin-top:.8rem"><a href="/commercial-snow-removal/">More on commercial snow removal →</a></p>
           </div>
         </article>
       </div>
@@ -949,6 +951,119 @@ def snow_page():
 """
     body += towns_section("Snow Plowing Across Our Service Area")
     body += call_section("Call 24/7 for snow removal", "Call to reserve a seasonal spot on our plow route, or call or text during a storm for one-time plowing, shoveling or salting.")
+    return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
+
+def commercial_snow_page():
+    url = f"{SITE}/commercial-snow-removal/"
+    title = "Commercial Snow Removal & Parking Lot Plowing | Attleboro, MA"
+    desc = f"24/7 commercial snow removal for parking lots, entrances and sidewalks in Attleboro, MA and nearby towns. Plowing, salting, seasonal contracts or per-push pricing. Call {PHONE_DISPLAY}."
+    faq_items = [
+        ("How is commercial snow removal priced?",
+         "We offer seasonal snow management contracts with a set price for the winter, or per-push / per-event pricing where you pay for each plowing visit. Salting and sidewalk clearing can be included or priced separately. After we walk your lot, you get a written quote with each item listed."),
+        ("Will my lot be clear before we open?",
+         "That's the goal for every commercial stop. We build commercial routes around opening times, clear lots, entrances and sidewalks first, and come back to salt and re-check during long or overnight storms."),
+        ("When do you start plowing a commercial lot?",
+         "We agree on a trigger depth before the season, often 1 to 2 inches for busy lots, along with when salting happens. Then we watch the forecast and come out on that plan, day or night, weekends and holidays included."),
+        ("Do you salt and treat ice on parking lots?",
+         "Yes. Salting and sanding for lots, entrances and walkways is part of commercial snow management, after plowing or on its own when a storm leaves ice instead of snow."),
+        ("Can you send a certificate of insurance?",
+         f"Yes. We're fully insured and licensed and can send a certificate of insurance to you or your property manager on request. Call {PHONE_DISPLAY}."),
+        ("What towns do you cover for commercial plowing?",
+         "Attleboro, North Attleborough, Seekonk, Rehoboth, Norton, Mansfield, Plainville, Foxborough, Wrentham and Taunton in Massachusetts, plus Pawtucket and Cumberland, RI."),
+    ]
+    faq_html, faq_schema = faq_block(faq_items)
+    schema = schema_tags(service_schema("Commercial Snow Removal",
+        ["Commercial Snow Removal", "Commercial Snow Plowing", "Parking Lot Snow Plowing", "Snow Management", "Salting", "Sidewalk Snow Clearing"],
+        url, "Commercial Snow Removal") + [faq_schema])
+    services = tiles([
+        ("Parking Lot Plowing", "Lots, drive lanes and access roads plowed with the right equipment for the size of the lot, timed so you're open on schedule."),
+        ("Salting & Sanding", "Salt and sand on lots, entrances and walkways after every plow, or on its own for ice storms and refreezes."),
+        ("Sidewalks & Entrances", "Shoveling and snow blowing for sidewalks, entrances, steps and ramps that a truck can't reach."),
+        ("Storm Monitoring & Repeat Passes", "We track every storm ahead of time and make repeat passes through long storms, then a cleanup pass when it ends."),
+    ])
+    plans = tiles([
+        ("Seasonal Contract", "One set price for the winter. Your lot is on our route and cleared automatically every storm, with a plan for salting built in."),
+        ("Per-Push / Per-Event", "Pay for each plowing visit at an agreed rate. You're still on our route and serviced every time the trigger depth is hit."),
+        ("Salting Only", "Already have a plow contractor, or just need ice control? We can handle salting and sanding on its own."),
+    ])
+    how = steps([
+        ("Site Walk", "We walk your lot to note curbs, islands, drains, entrances and where snow can be stacked."),
+        ("Written Plan & Quote", "Trigger depth, service times, salting and pricing, all in writing before the season."),
+        ("Storm Service", "We plow, shovel and salt on your plan, day or night, and keep up through long storms."),
+        ("Cleanup & Re-check", "Cleanup passes and salting as it melts and refreezes so the lot stays safe."),
+    ])
+    body = page_hero("Commercial Snow Removal", "24/7 Storm Response · Commercial Lots", "Commercial Snow Removal", "in Attleboro, MA & Nearby Towns",
+        "Parking lot plowing, salting and sidewalk clearing for businesses, timed around your hours so customers and employees can get in safely. Seasonal contracts or per-push pricing, with a written plan before the first storm.",
+        [("Request a Quote Online", "/estimate/?service=snow"), ("Pricing options", "#plans")])
+    body += f"""
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">24/7 During Storms</span>
+        <h2>Commercial Snow Plowing &amp; Ice Management</h2>
+        <p>An open lot before the first customer arrives, safe entrances, and someone keeping up with the storm so you don't have to.</p>
+      </div>
+      <div class="two-col" style="align-items:center;margin-bottom:2rem">
+        <img src="/images/commercial-snow-plowing-attleboro-ma.webp" alt="Plow truck clearing a commercial parking lot during a snowstorm in Attleboro, MA" width="1000" height="600" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px">
+        <ul class="check-list">
+          <li><b>Plowed before opening</b>, with routes planned around business hours</li>
+          <li><b>Repeat passes</b> during long and overnight storms</li>
+          <li><b>Salting and sanding</b> for lots, entrances and walkways</li>
+          <li><b>Written plan</b> with trigger depth, service times and pricing</li>
+          <li><b>Certificate of insurance</b> available on request</li>
+        </ul>
+      </div>
+      <div class="services-grid">{services}
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing Options</span>
+        <h2>Seasonal Contracts or Per-Push Pricing</h2>
+        <p>Pick what fits your budget. Either way you get a written quote after we see the lot.</p>
+      </div>
+      <div class="services-grid">{plans}
+      </div>
+      <p class="body-text" style="margin-top:1.4rem;text-align:center"><a href="/estimate/?service=snow">Request a commercial snow quote online →</a> or call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>Set Up Before the Storm</h2>
+        <p>The best time to plan commercial snow removal is before snow hides the curbs. Here's how we get a lot ready for winter.</p>
+      </div>
+      <div class="steps">{how}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>Commercial Snow Removal Questions</h2>
+{faq_html}
+      </div>
+      <div class="town-card">
+        <h3>Also for your lot</h3>
+        <ul class="check-list">
+          <li><b>Spring sealcoating</b> to protect the lot after a winter of salt and plows</li>
+          <li><b>Crack filling and patching</b> for freeze-thaw damage</li>
+          <li><b>Line striping</b> for stalls, arrows and handicap spaces</li>
+        </ul>
+        <p class="body-text" style="margin-top:1rem"><a href="/sealcoating/">See asphalt services →</a><br>Need a driveway plowed instead? <a href="/snow-removal/">See residential snow removal →</a></p>
+      </div>
+    </div>
+  </section>
+"""
+    body += towns_section("Commercial Snow Removal Across Our Service Area")
+    body += call_section("Call 24/7 for commercial snow removal", "Call to set up a site walk and written quote for your lot, or call during a storm for one-time plowing or salting.")
     return head(title, desc, url, schema) + '\n<main id="top">' + body + "\n</main>\n" + footer()
 
 ESTIMATE_JS = r'''
@@ -1135,7 +1250,7 @@ def estimate_page():
 
 
 def sitemap():
-    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/snow-removal/", "0.9", False), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False), (f"{SITE}/estimate/", "0.6", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
+    urls = [(f"{SITE}/", "1.0", True), (f"{SITE}/snow-removal/", "0.9", False), (f"{SITE}/commercial-snow-removal/", "0.9", False), (f"{SITE}/sealcoating/", "0.9", False), (f"{SITE}/areas/", "0.8", False), (f"{SITE}/estimate/", "0.6", False)] + [(f"{SITE}/areas/{t['slug']}/", "0.7", False) for t in TOWNS]
     imgs = ["sealcoated-driveway-after.webp", "cracked-asphalt-before-sealcoating.webp", "commercial-snow-plowing-attleboro-ma.webp",
             "residential-driveway-snow-plowing-attleboro-ma.webp", "anchor-sealcoating-attleboro-ma.jpg"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1154,7 +1269,7 @@ if __name__ == "__main__":
         os.makedirs(f"areas/{t['slug']}", exist_ok=True)
         open(f"areas/{t['slug']}/index.html", "w").write(town_page(t))
     open("areas/index.html", "w").write(areas_index())
-    for folder, fn in [("sealcoating", asphalt_page), ("snow-removal", snow_page), ("estimate", estimate_page)]:
+    for folder, fn in [("sealcoating", asphalt_page), ("snow-removal", snow_page), ("commercial-snow-removal", commercial_snow_page), ("estimate", estimate_page)]:
         os.makedirs(folder, exist_ok=True)
         open(f"{folder}/index.html", "w").write(fn())
     open("sitemap.xml", "w").write(sitemap())
