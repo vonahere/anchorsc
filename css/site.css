@@ -317,3 +317,4 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
 .es-services{grid-template-columns:repeat(3,1fr)}
 #estimate-form .su-nav{flex-wrap:wrap}
 @media (max-width:860px){.es-services{grid-template-columns:1fr 1fr}}
+@media (min-width:1025px) and (max-width:1180px){.nav ul{gap:1.3rem}}
